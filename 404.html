@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,48 +8,149 @@
   <meta name="robots" content="noindex, follow">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="Assets/Logo.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{min-height:100vh;display:flex;align-items:center;justify-content:center;
-      font-family:'Barlow Condensed', -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-      background:#fff;color:#111;padding:2rem;text-align:center;-webkit-font-smoothing:antialiased}
-    .w{max-width:34rem}
-    .code{font-size:clamp(4.5rem,16vw,9rem);font-weight:800;line-height:.9;
-      letter-spacing:-.04em;color:#e8710a}
-    h1{font-size:clamp(1.3rem,4vw,1.9rem);font-weight:700;margin:1.25rem 0 .75rem;
-      letter-spacing:-.02em}
-    p{font-size:1.02rem;line-height:1.7;color:#4b5563}
-    .rule{width:3.5rem;height:3px;background:#e8710a;margin:1.5rem auto}
-    .btns{margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
-    a.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:4px;text-decoration:none;
-      font-weight:600;font-size:.97rem;background:#e8710a;color:#fff;border:2px solid #e8710a;
-      transition:opacity .15s}
-    a.btn:hover{opacity:.86}
-    a.btn.alt{background:transparent;color:#e8710a}
-    .biz{margin-top:2.5rem;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;
-      color:#9ca3af}
-    @media (prefers-color-scheme:dark){
-      body{background:#0d0d0f;color:#f3f4f6} p{color:#9ca3af} .biz{color:#6b7280}
-    }
-  </style>
+  <link rel="preload" as="font" type="font/woff2" href="/Assets/fonts/inter-variable-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/site.css">
 </head>
-<body>
-  <main class="w">
-    <div class="code">404</div>
-    <h1>That page does not exist</h1>
-    <div class="rule"></div>
-    <p>The link may be out of date, or the address might have a typo in it. Everything
-       is still here, just at a different address.</p>
-    <div class="btns">
-      <a class="btn" href="/">Back to home</a>
-      <a class="btn alt" href="/contact">Get in touch</a>
+<body class="bg-white text-gray-900 antialiased x-solidbar">
+
+  <a href="#main" class="skip-to-content">Skip to content</a>
+
+  <!-- Top bar: menu and links left, logo centred, email + call right.
+       Clear over the hero, solid once the page scrolls, hides on the way down. -->
+  <nav id="main-nav" class="xbar" aria-label="Main navigation">
+    <div class="xbar-inner">
+      <div class="xbar-start">
+        <button type="button" id="xbar-menu-btn" class="xbar-menu" aria-label="Open menu" aria-expanded="false" aria-controls="xmenu-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>
+          <span class="xbar-menu-word" aria-hidden="true">Menu</span>
+        </button>
+        <div class="xbar-links">
+          <a href="/services" class="xbar-link">Services</a>
+          <a href="/our-work" class="xbar-link">Our Work</a>
+          <a href="/about" class="xbar-link">About</a>
+          <a href="/contact" class="xbar-link">Contact</a>
+        </div>
+      </div>
+
+      <a href="/" class="xbar-logo" aria-label="NPD Building Solutions home">
+        <img src="/Assets/optimized/Logo-clear-200.webp" srcset="/Assets/optimized/Logo-clear-200.webp 200w, /Assets/optimized/Logo-clear-400.webp 400w" sizes="96px" alt="NPD Building Solutions" width="200" height="88" decoding="async">
+      </a>
+
+      <div class="xbar-end">
+        <a href="mailto:npdbuildingsolutions@outlook.com" class="xbar-icon" aria-label="Email NPD Building Solutions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 7l8.5 6 8.5-6"/></svg>
+        </a>
+        <a href="tel:0427278285" class="xbar-call"><span class="xbar-short">Call</span><span class="xbar-num">Call 0427 278 285</span></a>
+      </div>
     </div>
-    <div class="biz">NPD Building Solutions</div>
+  </nav>
+
+  <!-- Menu (Arc mega menu): white panel from the left, page dimmed behind -->
+  <div id="xmenu" class="xmenu">
+    <div class="xmenu-scrim" aria-hidden="true"></div>
+    <div id="xmenu-panel" class="xmenu-panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="xmenu-top">
+        <button type="button" class="xmenu-close" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="xmenu-body">
+        <p class="xmenu-label xmenu-in" id="xmenu-services" style="--i:0">Services</p>
+        <ul class="xmenu-big" role="list" aria-labelledby="xmenu-services">
+          <li class="xmenu-in" style="--i:1"><a href="/general-carpentry">Carpentry</a></li>
+          <li class="xmenu-in" style="--i:2"><a href="/bathroom-renovations">Bathrooms</a></li>
+          <li class="xmenu-in" style="--i:3"><a href="/windows-doors">Windows &amp; Doors</a></li>
+          <li class="xmenu-in" style="--i:4"><a href="/decks-pergolas">Decks &amp; Pergolas</a></li>
+          <li class="xmenu-in" style="--i:5"><a href="/tiling">Tiling</a></li>
+          <li class="xmenu-in" style="--i:6"><a href="/fencing-gates">Fencing &amp; Gates</a></li>
+          <li class="xmenu-in" style="--i:7"><a href="/custom-work">Custom Work</a></li>
+        </ul>
+        <div class="xmenu-more xmenu-in" style="--i:9">
+          <div>
+            <p class="xmenu-label" id="xmenu-discover">Discover</p>
+            <ul role="list" aria-labelledby="xmenu-discover">
+              <li><a href="/services">All Services</a></li>
+              <li><a href="/our-work">Our Work</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/contact">Contact</a></li>
+              <li><a href="/#areas">Service Areas</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="xmenu-label" id="xmenu-talk">Get in touch</p>
+            <ul role="list" aria-labelledby="xmenu-talk">
+              <li><a href="tel:0427278285">0427 278 285</a></li>
+              <li><a href="#" onclick="window.location='mailto:'+atob('bnBkYnVpbGRpbmdzb2x1dGlvbnNAb3V0bG9vay5jb20=');return false;">Email us</a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61588392252999" target="_blank" rel="noopener noreferrer">Facebook<span class="xmenu-sr"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="xmenu-foot xmenu-in" style="--i:10"><a href="tel:0427278285" class="xmenu-call">Call 0427 278 285</a></div>
+    </div>
+  </div>
+
+  <main id="main">
+
+  <section class="xsec x404" aria-labelledby="nf-title">
+    <div class="xwrap">
+      <p class="x404-code" aria-hidden="true">404</p>
+      <h1 id="nf-title">That page does not exist</h1>
+      <div class="xbody">
+        <p>The link may be out of date, or the address might have a typo in it. Everything is still here, just at a different address.</p>
+      </div>
+      <div class="xbtns">
+        <a href="/" class="xbtn xbtn-dark">Back to home</a>
+        <a href="/contact" class="xbtn xbtn-light">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
   </main>
+
+  <!-- Footer: dark, logo and three link columns, then a hairline and a small caps row like the hero's -->
+  <footer class="xfoot" role="contentinfo">
+    <div class="xfoot-top">
+      <div class="xfoot-brand">
+        <img src="/Assets/optimized/Logo-clear-200.webp" srcset="/Assets/optimized/Logo-clear-200.webp 200w, /Assets/optimized/Logo-clear-400.webp 400w" sizes="110px" alt="NPD Building Solutions" width="200" height="88" loading="lazy" decoding="async">
+        <p>Bairnsdale-based carpentry and renovations with 10+ years experience. Decks, pergolas, tiling, bathroom renovations, fencing, gates, custom work and more.</p>
+      </div>
+      <nav class="xfoot-col" aria-labelledby="foot-links-title">
+        <h2 id="foot-links-title">Quick links</h2>
+        <ul role="list">
+          <li><a href="/services">Services</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/our-work">Our Work</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="xfoot-col" aria-labelledby="foot-areas-title">
+        <h2 id="foot-areas-title">Service areas</h2>
+        <ul role="list">
+          <li><a href="/">Bairnsdale</a></li>
+          <li><a href="/sale">Sale</a></li>
+          <li><a href="/paynesville">Paynesville</a></li>
+          <li><a href="/lakes-entrance">Lakes Entrance</a></li>
+        </ul>
+      </nav>
+      <div class="xfoot-col">
+        <h2>Contact</h2>
+        <ul role="list">
+          <li><a href="tel:0427278285">0427 278 285</a></li>
+          <li><a href="#" onclick="window.location='mailto:'+atob('bnBkYnVpbGRpbmdzb2x1dGlvbnNAb3V0bG9vay5jb20=');return false;"><span class="email-protect">npdbuildingsolutions<span class="at-sign">[at]</span>outlook.com</span></a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61588392252999" target="_blank" rel="noopener noreferrer">Facebook<span class="xarea-sr"> (opens in a new tab)</span></a></li>
+          <li class="xfoot-plain">Bairnsdale &amp; Surrounding Areas, VIC</li>
+        </ul>
+      </div>
+    </div>
+    <div class="xfoot-bottom">
+      <p>&copy; 2026 NPD Building Solutions. All rights reserved.</p>
+      <a href="/privacy">Privacy policy</a>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+
 </body>
 </html>
