@@ -89,54 +89,11 @@
   <link rel="preload" as="font" type="font/woff2" href="/Assets/fonts/inter-variable-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <style>
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    h1, h2, h3, .font-display { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-transform: uppercase; }
-
-    /* Grain texture overlay */
-    .grain::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Layered shadow system */
-    .shadow-elevated {
-      box-shadow:
-        0 1px 2px rgba(232, 113, 10, 0.04),
-        0 4px 8px rgba(232, 113, 10, 0.06),
-        0 12px 24px rgba(0, 0, 0, 0.06);
-    }
-    .shadow-floating {
-      box-shadow:
-        0 2px 4px rgba(232, 113, 10, 0.06),
-        0 8px 16px rgba(232, 113, 10, 0.08),
-        0 24px 48px rgba(0, 0, 0, 0.1);
-    }
-
-    /* Spring-style easing */
-    .transition-spring {
-      transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    /* Focus visible */
-    .btn-primary:focus-visible,
-    .btn-secondary:focus-visible {
-      outline: 3px solid #E8710A;
-      outline-offset: 3px;
-    }
-
+    body { font-family: 'NPD Inter', 'Inter', system-ui, sans-serif; }
+    h1, h2, h3 { font-family: 'NPD Inter', 'Inter', system-ui, sans-serif; font-weight: 500; }
 
     /* Skip to content link */
     .skip-to-content {
@@ -667,11 +624,322 @@
       .xrev-card blockquote { margin: auto 0; }
     }
 
+    /* How it works: three step cards under a two-tone heading (Bricx client showcase) */
+    .xpro {
+      --x-soft: #9a8a76; --x-mute: #6e645a;
+      background: #fff; color: var(--x-ink);
+      padding: clamp(4.5rem, 7.2vw, 6.5rem) var(--x-gutter);
+      font-family: 'NPD Inter', 'Inter', system-ui, sans-serif;
+    }
+    .xpro-head { display: flex; flex-direction: column; gap: 1rem; max-width: 90rem; margin: 0 auto clamp(2rem, 2.8vw, 2.5rem); }
+    .xpro h2 {
+      margin: 0;
+      font-family: inherit; font-weight: 500; text-transform: none;
+      font-size: clamp(2rem, 2.4vw + 0.9rem, 3.25rem);
+      line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance;
+      color: var(--x-ink);
+    }
+    .xpro-soft { display: block; color: var(--x-soft); }
+    .xpro-head p { margin: 0; max-width: 26rem; font-size: 0.9375rem; line-height: 1.4; color: var(--x-mute); text-wrap: pretty; }
+    .xpro-grid { display: grid; gap: 0.75rem; max-width: 90rem; margin: 0 auto; padding: 0; list-style: none; }
+    .xpro-card {
+      display: flex; flex-direction: column; gap: 1.75rem;
+      padding: 1.5rem 1.5rem 1.75rem;
+      border: 1px solid rgba(10, 9, 5, 0.07); border-radius: 1rem; background: #f5f3ef;
+    }
+    .xpro-top { display: flex; align-items: center; gap: 0.875rem; }
+    .xpro-num {
+      flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.625rem;
+      background: var(--x-ink); color: #fff;
+      font-size: 1.0625rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums;
+    }
+    .xpro-card h3 {
+      margin: 0;
+      font-family: inherit; font-weight: 500; text-transform: none;
+      font-size: 1.1875rem; line-height: 1.2; letter-spacing: -0.02em;
+    }
+    .xpro-sub { margin: 0.2rem 0 0; font-size: 0.9375rem; line-height: 1.3; color: var(--x-mute); }
+    .xpro-text { margin: auto 0 0; max-width: 26rem; font-size: 1rem; line-height: 1.55; letter-spacing: -0.005em; color: #3a342e; text-wrap: pretty; }
+    @media (min-width: 900px) {
+      .xpro-head { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 3rem; }
+      .xpro-head p { text-align: right; padding-bottom: 0.2rem; }
+      .xpro-soft { display: inline; }
+      .xpro-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .xpro-card { min-height: 17rem; padding: 1.75rem; gap: 2.5rem; }
+    }
+    @media (min-width: 1024px) {
+      .xpro-card { min-height: 18.5rem; padding: 2rem; border-radius: 1.25rem; }
+      .xpro-text { font-size: 1.0625rem; }
+    }
+
+    /* Service areas: town tiles with the heading in the first cell (Bricx customer logos) */
+    .xarea {
+      --x-mute: #6e645a; --x-line: rgba(10, 9, 5, 0.1);
+      background: #fff; color: var(--x-ink);
+      padding: clamp(1rem, 2vw, 1.5rem) var(--x-gutter) clamp(4.5rem, 7.2vw, 6.5rem);
+      font-family: 'NPD Inter', 'Inter', system-ui, sans-serif;
+    }
+    .xarea-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .xarea-wrap { max-width: 90rem; margin: 0 auto; }
+    .xarea-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+    .xarea-label {
+      grid-column: 1 / -1; margin: 0 0 0.875rem;
+      font-family: inherit; font-weight: 400; text-transform: none;
+      font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.01em; color: var(--x-mute);
+    }
+    .xarea-towns { display: contents; margin: 0; padding: 0; list-style: none; }
+    .xarea-towns > li { display: flex; }
+    .xarea-towns > .xarea-ask-cell { grid-column: 1 / -1; }
+    .xarea-town {
+      display: flex; align-items: center; justify-content: center; width: 100%; min-height: 4.5rem; padding: 0.75rem 1rem;
+      border-radius: 0.75rem; background: #f7f6f3; color: #3a342e; text-decoration: none; text-align: center;
+      font-size: 1.0625rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em;
+      transition: transform 0.25s var(--x-ease);
+    }
+    .xarea-town:hover { background: #efebe4; color: var(--x-ink); }
+    .xarea-town:active { transform: scale(0.98); }
+    .xarea-town:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+    .xarea-ask {
+      flex-direction: column; gap: 0.3rem;
+      background: #fff; box-shadow: inset 0 0 0 1px var(--x-line);
+      font-size: 0.9375rem; font-weight: 400; letter-spacing: -0.005em; color: var(--x-mute);
+    }
+    .xarea-ask strong { font-weight: 500; color: var(--x-ink); white-space: nowrap; }
+    .xarea-ask:hover { background: #f7f6f3; color: var(--x-mute); }
+    .xarea-more { margin-top: clamp(2.5rem, 4vw, 3.5rem); border-top: 1px solid var(--x-line); }
+    .xarea-row { display: grid; gap: 0.6rem; padding: 1.25rem 0; border-bottom: 1px solid var(--x-line); }
+    .xarea-row h3 {
+      margin: 0;
+      font-family: inherit; font-weight: 400; text-transform: none;
+      font-size: 0.9375rem; line-height: 1.4; letter-spacing: -0.005em; color: var(--x-mute);
+    }
+    .xarea-row ul { display: flex; flex-wrap: wrap; gap: 0.15rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+    .xarea-row a {
+      display: inline-block; padding: 0.2rem 0;
+      color: var(--x-ink); font-size: 1rem; line-height: 1.4; letter-spacing: -0.01em;
+      text-decoration: underline; text-decoration-color: rgba(10, 9, 5, 0.28); text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+    }
+    .xarea-row a:hover { text-decoration-color: currentColor; }
+    .xarea-row a:active { opacity: 0.6; }
+    .xarea-row a:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; border-radius: 2px; }
+    @media (min-width: 640px) {
+      .xarea-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .xarea-towns > .xarea-ask-cell { grid-column: span 2; }
+    }
+    @media (min-width: 1024px) {
+      .xarea-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+      .xarea-label { grid-column: auto; align-self: center; margin: 0; padding: 0 1.5rem; }
+      .xarea-towns > .xarea-ask-cell { grid-column: auto; }
+      .xarea-town { min-height: 6.875rem; border-radius: 0.875rem; font-size: 1.1875rem; }
+      .xarea-ask { font-size: 0.9375rem; }
+      .xarea-row { grid-template-columns: calc((100% - 2.25rem) / 4 + 0.75rem) minmax(0, 1fr); align-items: baseline; padding: 1.4rem 0; }
+      .xarea-row h3 { padding-left: 1.5rem; }
+    }
+    @media (min-width: 1280px) {
+      .xarea-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .xarea-row { grid-template-columns: calc((100% - 3.75rem) / 6 + 0.75rem) minmax(0, 1fr); }
+    }
+
+    /* Call to action: a rounded photo panel with the logo, a headline and a two-part pill (Bricx free trial CTA) */
+    .xcta {
+      background: #fff;
+      padding: 0 var(--x-gutter) clamp(4.5rem, 7.2vw, 6.5rem);
+      font-family: 'NPD Inter', 'Inter', system-ui, sans-serif;
+    }
+    .xcta-panel {
+      position: relative; isolation: isolate; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 3rem;
+      max-width: 90rem; min-height: 32rem; margin: 0 auto; padding: 1.75rem 1.5rem 1.5rem;
+      border-radius: 1rem; background: var(--x-umber); color: #fff;
+    }
+    .xcta-media { position: absolute; inset: 0; z-index: -1; display: block; }
+    .xcta-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+    .xcta-media::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(10, 9, 5, 0.5) 0%, rgba(10, 9, 5, 0) 22%),
+        linear-gradient(to top, rgba(10, 9, 5, 0.86) 0%, rgba(10, 9, 5, 0.6) 38%, rgba(10, 9, 5, 0) 68%),
+        linear-gradient(rgba(45, 36, 27, 0.16), rgba(45, 36, 27, 0.16));
+    }
+    .xcta-logo { display: block; align-self: flex-start; height: 2.25rem; width: auto; }
+    .xcta-body { max-width: 38rem; }
+    .xcta h2 {
+      margin: 0;
+      font-family: inherit; font-weight: 500; text-transform: none;
+      font-size: clamp(2rem, 1.9vw + 1.1rem, 2.75rem);
+      line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance;
+      color: #fff; max-width: 11.5em;
+    }
+    .xcta-body p {
+      margin: 0.9rem 0 0; max-width: 29rem;
+      font-size: clamp(1.0625rem, 0.35vw + 1rem, 1.25rem); line-height: 1.4; letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.86); text-wrap: pretty;
+    }
+    .xcta-pill { display: grid; gap: 0.5rem; margin-top: 1.75rem; }
+    .xcta-ghost, .xcta-call {
+      display: inline-flex; align-items: center; justify-content: center; height: 3rem; padding: 0 1.1rem;
+      border-radius: 999px; text-decoration: none;
+      font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap;
+      transition: transform 0.25s var(--x-ease);
+    }
+    .xcta-ghost { color: #fff; background: rgba(10, 9, 5, 0.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .xcta-ghost:hover { background: rgba(10, 9, 5, 0.72); }
+    .xcta-call { background: #fff; color: #111; }
+    .xcta-call:hover { background: #efebe4; }
+    .xcta-ghost:active, .xcta-call:active { transform: scale(0.97); }
+    .xcta-ghost:focus-visible, .xcta-call:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+    @media (min-width: 480px) {
+      .xcta-pill {
+        display: inline-flex; align-items: center; gap: 0.25rem; height: 3.25rem; padding: 0.25rem;
+        border-radius: 999px; background: rgba(10, 9, 5, 0.55);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      }
+      .xcta-ghost, .xcta-call { height: 100%; }
+      .xcta-ghost { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 1rem 0 1.1rem; }
+      .xcta-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+    }
+    @media (min-width: 768px) {
+      .xcta-panel { min-height: 0; aspect-ratio: 1360 / 640; padding: clamp(2.25rem, 4.4vw, 4rem); border-radius: 0.875rem; }
+      .xcta-media img { object-position: 50% 50%; }
+      .xcta-media::after {
+        background:
+          linear-gradient(to bottom, rgba(10, 9, 5, 0.4) 0%, rgba(10, 9, 5, 0) 22%),
+          linear-gradient(to right, rgba(10, 9, 5, 0.62) 0%, rgba(10, 9, 5, 0.3) 40%, rgba(10, 9, 5, 0) 62%),
+          linear-gradient(to top, rgba(10, 9, 5, 0.32) 0%, rgba(10, 9, 5, 0) 42%);
+      }
+      .xcta-logo { height: 2.5rem; }
+    }
+
+    /* Contact: heading + details card left, the form right, fields as bordered rows (Bricx trial questions FAQ) */
+    .xcon {
+      --x-soft: #9a8a76; --x-mute: #6e645a; --x-line: rgba(10, 9, 5, 0.1);
+      background: #fff; color: var(--x-ink);
+      padding: clamp(3rem, 5vw, 4.5rem) var(--x-gutter) clamp(4.5rem, 8.3vw, 8rem);
+      font-family: 'NPD Inter', 'Inter', system-ui, sans-serif;
+      scroll-margin-top: 1rem;
+    }
+    .xcon-grid { display: grid; gap: 2.5rem; max-width: 90rem; margin: 0 auto; }
+    .xcon h2 {
+      margin: 0;
+      font-family: inherit; font-weight: 500; text-transform: none;
+      font-size: clamp(2rem, 2.4vw + 0.9rem, 3.25rem);
+      line-height: 1.06; letter-spacing: -0.035em;
+      color: var(--x-ink);
+    }
+    .xcon h2 span { display: block; text-wrap: balance; }
+    .xcon h2 .xcon-soft { color: var(--x-soft); }
+    .xcon-intro p { margin: 1.25rem 0 0; max-width: 28rem; font-size: 1rem; line-height: 1.55; letter-spacing: -0.005em; color: var(--x-mute); text-wrap: pretty; }
+
+    .xcon-form { display: flex; flex-direction: column; gap: 0.625rem; min-width: 0; }
+    .xcon-pair { display: grid; gap: 0.625rem; }
+    .xcon-field {
+      position: relative; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0;
+      padding: 0.95rem 1.25rem 0.85rem;
+      border: 1px solid var(--x-line); border-radius: 0.625rem; background: #fff; cursor: text;
+    }
+    .xcon-field:hover { border-color: rgba(10, 9, 5, 0.22); }
+    .xcon-field:focus-within { background: #faf9f6; border-color: var(--x-accent); box-shadow: 0 0 0 1px var(--x-accent); }
+    .xcon-lab { font-size: 0.8125rem; line-height: 1.2; color: var(--x-mute); }
+    .xcon-req { color: var(--x-soft); }
+    .xcon-field input, .xcon-field select, .xcon-field textarea {
+      display: block; width: 100%; margin: 0; padding: 0;
+      border: 0; border-radius: 0; background: transparent; color: var(--x-ink);
+      font: inherit; font-size: 1.0625rem; line-height: 1.4; letter-spacing: -0.01em;
+    }
+    .xcon-field input:focus, .xcon-field select:focus, .xcon-field textarea:focus { outline: none; }
+    .xcon-msg { flex: 1 1 auto; }
+    .xcon-field textarea { flex: 1 1 auto; min-height: 6.5rem; resize: vertical; }
+    .xcon-field textarea::placeholder { color: #a39a90; opacity: 1; }
+    .xcon-pick { cursor: pointer; }
+    .xcon-field select { -webkit-appearance: none; appearance: none; padding-right: 2rem; cursor: pointer; }
+    .xcon-field select:has(option[value=""]:checked) { color: #8a8076; }
+    .xcon-chev { position: absolute; right: 1.15rem; bottom: 1rem; width: 1.15rem; height: 1.15rem; color: var(--x-ink); pointer-events: none; }
+
+    .xcon-btn {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 999px; cursor: pointer;
+      font: inherit; font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none;
+      transition: transform 0.25s var(--x-ease);
+    }
+    .xcon-btn-dark { background: var(--x-ink); color: #fff; }
+    .xcon-btn-dark:hover { background: var(--x-umber); }
+    .xcon-btn-light { background: #fff; color: var(--x-ink); box-shadow: inset 0 0 0 1px var(--x-line); font-size: 0.875rem; letter-spacing: -0.005em; }
+    .xcon-btn-light:hover { background: #f7f6f3; }
+    .xcon-btn:active { transform: scale(0.97); }
+    .xcon-btn:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+    .xcon-send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.875rem; }
+    .xcon-send .xcon-btn { height: 3rem; padding: 0 1.4rem; }
+    .xcon-send p { margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--x-mute); }
+
+    .xcon-card { width: 100%; padding: 1.5rem; border: 1px solid var(--x-line); border-radius: 0.875rem; background: #fff; }
+    .xcon-card-title { margin: 0; font-size: 1.1875rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+    .xcon-card-text { margin: 0.5rem 0 1.25rem; font-size: 0.9375rem; line-height: 1.45; color: var(--x-mute); text-wrap: pretty; }
+    .xcon-card .xcon-btn + .xcon-btn { margin-top: 0.5rem; }
+    @media (max-width: 379.98px) {
+      .xcon-card { padding: 1.25rem; }
+      .xcon-btn-light { font-size: 0.8125rem; padding: 0 0.75rem; }
+    }
+    @media (min-width: 640px) {
+      .xcon-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .xcon-card { max-width: 26rem; }
+    }
+    @media (min-width: 1024px) {
+      .xcon-grid { grid-template-columns: minmax(0, 40fr) minmax(0, 57.35fr); grid-template-rows: auto 1fr; gap: 0 2.5rem; }
+      .xcon-intro { grid-column: 1; grid-row: 1; }
+      .xcon-form { grid-column: 2; grid-row: 1 / span 2; }
+      .xcon-card { grid-column: 1; grid-row: 2; align-self: end; max-width: 21rem; margin-top: 2.5rem; }
+      .xcon-field { padding: 1.15rem 1.5rem 1.05rem; }
+      .xcon-field textarea { min-height: 8rem; }
+      .xcon-chev { right: 1.4rem; bottom: 1.15rem; }
+      .xcon-intro p { font-size: 1.0625rem; }
+    }
+
+    /* Footer: dark, logo and three link columns, a hairline, then a small caps row like the hero's */
+    .xfoot {
+      background: var(--x-ink); color: rgba(255, 255, 255, 0.66);
+      padding: clamp(3.5rem, 5.5vw, 5rem) var(--x-gutter) clamp(1.5rem, 2.78vw, 2.5rem);
+      font-family: 'NPD Inter', 'Inter', system-ui, sans-serif;
+    }
+    .xfoot-top { display: grid; gap: 2.5rem; max-width: 90rem; margin: 0 auto; }
+    .xfoot-brand img { display: block; height: 2.5rem; width: auto; }
+    .xfoot-brand p { margin: 1.25rem 0 0; max-width: 22rem; font-size: 0.9375rem; line-height: 1.55; text-wrap: pretty; }
+    .xfoot h2 {
+      margin: 0 0 1rem;
+      font-family: inherit; font-weight: 400; text-transform: uppercase;
+      font-size: 0.75rem; line-height: 1.2; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.5);
+    }
+    .xfoot ul { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+    .xfoot li { font-size: 0.9375rem; line-height: 1.4; }
+    .xfoot a { color: rgba(255, 255, 255, 0.9); text-decoration: none; overflow-wrap: anywhere; }
+    .xfoot a:hover { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+    .xfoot a:active { opacity: 0.6; }
+    .xfoot a:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; border-radius: 2px; }
+    .xfoot-plain { color: rgba(255, 255, 255, 0.66); }
+    .xfoot-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem;
+      max-width: 90rem; margin: clamp(3rem, 5vw, 4.5rem) auto 0; padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.6875rem; line-height: 1.2; letter-spacing: 0.01em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+    }
+    .xfoot-bottom p { margin: 0; }
+    .xfoot-bottom a { color: rgba(255, 255, 255, 0.82); }
+    @media (min-width: 640px) {
+      .xfoot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .xfoot-brand { grid-column: 1 / -1; }
+    }
+    @media (min-width: 1024px) {
+      .xfoot-top { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr) minmax(16.5rem, 1.25fr); gap: 3rem; }
+      .xfoot-brand { grid-column: auto; }
+      .xfoot-bottom { font-size: 0.75rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .xbar, .xbar::before, .xbar-panel, .xbar-drawer, .xbar-call, .xhero-btn, .xbar-link svg { transition: none; }
       .xsvc-all, .xsvc-icon::before, .xsvc-icon::after { transition: none; }
       .xsvc-panel.is-anim .xsvc-panel-in { animation: none; }
       .xwhy-btn { transition: none; }
+      .xarea-town, .xcta-ghost, .xcta-call, .xcon-btn { transition: none; }
     }
   </style>
   <noscript><style>.xsvc-panel[hidden]{display:block}</style></noscript>
@@ -1090,272 +1358,214 @@
     </div>
   </section>
 
-  <!-- Process Section -->
-  <section class="py-20 sm:py-28 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <p class="text-brand font-semibold text-sm tracking-wide uppercase mb-3">How It Works</p>
-        <h2 class="text-3xl sm:text-4xl font-display text-gray-900 mb-4" style="letter-spacing: -0.03em;">Simple 3-Step Process</h2>
-        <p class="text-gray-500 text-base" style="line-height: 1.7;">Getting your project started is easier than you think.</p>
-      </div>
+  <!-- How it works: three step cards under a two-tone heading (Bricx client showcase) -->
+  <section class="xpro" aria-labelledby="process-title">
+    <div class="xpro-head">
+      <h2 id="process-title">How it works <span class="xpro-soft">in three simple steps</span></h2>
+      <p>Getting your project started is easier than you think.</p>
+    </div>
+    <ol class="xpro-grid">
+      <li class="xpro-card">
+        <div class="xpro-top">
+          <span class="xpro-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Get in touch</h3>
+            <p class="xpro-sub">Free, no-obligation quote</p>
+          </div>
+        </div>
+        <p class="xpro-text">Give us a call, send an email, or message us on Facebook. We'll have a chat about what you need and give you a free, no-obligation quote.</p>
+      </li>
+      <li class="xpro-card">
+        <div class="xpro-top">
+          <span class="xpro-num" aria-hidden="true">2</span>
+          <div>
+            <h3>We get to work</h3>
+            <p class="xpro-sub">On time, and you're kept in the loop</p>
+          </div>
+        </div>
+        <p class="xpro-text">We show up on time, keep you in the loop, and get your project done to a high standard with care and attention to detail.</p>
+      </li>
+      <li class="xpro-card">
+        <div class="xpro-top">
+          <span class="xpro-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Job done right</h3>
+            <p class="xpro-sub">A walk-through of the finished work</p>
+          </div>
+        </div>
+        <p class="xpro-text">We walk you through the finished work and make sure you're completely happy. That's the NPD standard: quality with a smile.</p>
+      </li>
+    </ol>
+  </section>
 
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="text-center">
-          <div class="w-16 h-16 bg-brand/10 flex items-center justify-center mx-auto mb-6">
-            <span class="text-2xl font-display text-brand">1</span>
-          </div>
-          <h3 class="text-lg font-display text-gray-900 mb-2">Get in Touch</h3>
-          <p class="text-sm text-gray-500" style="line-height: 1.7;">Give us a call, send an email, or message us on Facebook. We'll have a chat about what you need and give you a free, no-obligation quote.</p>
+  <!-- Service areas: town tiles with the heading in the first cell (Bricx customer logos),
+       then the deck and bathroom town pages as two hairline rows -->
+  <section id="areas" class="xarea" aria-labelledby="areas-title">
+    <div class="xarea-wrap">
+      <div class="xarea-grid">
+        <h2 id="areas-title" class="xarea-label">Your local carpenter, town by town</h2>
+        <ul class="xarea-towns" role="list">
+          <li><a class="xarea-town" href="/carpentry-bairnsdale"><span class="xarea-sr">Carpentry in </span>Bairnsdale</a></li>
+          <li><a class="xarea-town" href="/carpentry-lakes-entrance"><span class="xarea-sr">Carpentry in </span>Lakes Entrance</a></li>
+          <li><a class="xarea-town" href="/carpentry-paynesville"><span class="xarea-sr">Carpentry in </span>Paynesville</a></li>
+          <li><a class="xarea-town" href="/carpentry-sale"><span class="xarea-sr">Carpentry in </span>Sale</a></li>
+          <li><a class="xarea-town" href="/carpentry-stratford"><span class="xarea-sr">Carpentry in </span>Stratford</a></li>
+          <li><a class="xarea-town" href="/carpentry-metung"><span class="xarea-sr">Carpentry in </span>Metung</a></li>
+          <li><a class="xarea-town" href="/carpentry-nicholson"><span class="xarea-sr">Carpentry in </span>Nicholson</a></li>
+          <li><a class="xarea-town" href="/carpentry-eagle-point"><span class="xarea-sr">Carpentry in </span>Eagle Point</a></li>
+          <li><a class="xarea-town" href="/carpentry-lucknow"><span class="xarea-sr">Carpentry in </span>Lucknow</a></li>
+          <li><a class="xarea-town" href="/carpentry-lindenow"><span class="xarea-sr">Carpentry in </span>Lindenow</a></li>
+          <li class="xarea-ask-cell"><a class="xarea-town xarea-ask" href="tel:0427278285">Not sure we cover you? <strong>Call 0427 278 285</strong></a></li>
+        </ul>
+      </div>
+      <div class="xarea-more">
+        <div class="xarea-row">
+          <h3>Decks and pergolas</h3>
+          <ul role="list">
+            <li><a href="/decks-pergolas-bairnsdale"><span class="xarea-sr">Decks and pergolas in </span>Bairnsdale</a></li>
+            <li><a href="/decks-pergolas-lakes-entrance"><span class="xarea-sr">Decks and pergolas in </span>Lakes Entrance</a></li>
+            <li><a href="/decks-pergolas-paynesville"><span class="xarea-sr">Decks and pergolas in </span>Paynesville</a></li>
+            <li><a href="/decks-pergolas-sale"><span class="xarea-sr">Decks and pergolas in </span>Sale</a></li>
+            <li><a href="/decks-pergolas-stratford"><span class="xarea-sr">Decks and pergolas in </span>Stratford</a></li>
+            <li><a href="/decks-pergolas-metung"><span class="xarea-sr">Decks and pergolas in </span>Metung</a></li>
+            <li><a href="/decks-pergolas-nicholson"><span class="xarea-sr">Decks and pergolas in </span>Nicholson</a></li>
+            <li><a href="/decks-pergolas-eagle-point"><span class="xarea-sr">Decks and pergolas in </span>Eagle Point</a></li>
+            <li><a href="/decks-pergolas-lucknow"><span class="xarea-sr">Decks and pergolas in </span>Lucknow</a></li>
+            <li><a href="/decks-pergolas-lindenow"><span class="xarea-sr">Decks and pergolas in </span>Lindenow</a></li>
+          </ul>
         </div>
-        <div class="text-center">
-          <div class="w-16 h-16 bg-brand/10 flex items-center justify-center mx-auto mb-6">
-            <span class="text-2xl font-display text-brand">2</span>
-          </div>
-          <h3 class="text-lg font-display text-gray-900 mb-2">We Get to Work</h3>
-          <p class="text-sm text-gray-500" style="line-height: 1.7;">We show up on time, keep you in the loop, and get your project done to a high standard with care and attention to detail.</p>
-        </div>
-        <div class="text-center">
-          <div class="w-16 h-16 bg-brand/10 flex items-center justify-center mx-auto mb-6">
-            <span class="text-2xl font-display text-brand">3</span>
-          </div>
-          <h3 class="text-lg font-display text-gray-900 mb-2">Job Done Right</h3>
-          <p class="text-sm text-gray-500" style="line-height: 1.7;">We walk you through the finished work and make sure you're completely happy. That's the NPD standard - quality with a smile.</p>
+        <div class="xarea-row">
+          <h3>Bathroom renovations</h3>
+          <ul role="list">
+            <li><a href="/bathroom-renovations-bairnsdale"><span class="xarea-sr">Bathroom renovations in </span>Bairnsdale</a></li>
+            <li><a href="/bathroom-renovations-paynesville"><span class="xarea-sr">Bathroom renovations in </span>Paynesville</a></li>
+            <li><a href="/bathroom-renovations-sale"><span class="xarea-sr">Bathroom renovations in </span>Sale</a></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Service Area Section -->
-  <section id="areas" class="py-20 sm:py-28 bg-gray-50 relative grain">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <p class="text-brand font-semibold text-sm tracking-wide uppercase mb-3">Service Area</p>
-        <h2 class="text-3xl sm:text-4xl font-display text-gray-900 mb-4" style="letter-spacing: -0.03em;">Where We Work</h2>
-        <p class="text-gray-500 text-base" style="line-height: 1.7;">Based in Bairnsdale, proudly servicing local homes and properties across the surrounding areas.</p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
-        <div class="bg-white p-8 border border-gray-100 text-center">
-          <h3 class="text-xl font-display text-gray-900 mb-2">Bairnsdale</h3>
-          <p class="text-sm text-gray-500" style="line-height: 1.7;">Our home base. Carpentry, renovations, and building services for residential and commercial properties right here in Bairnsdale.</p>
-        </div>
-        <div class="bg-white p-8 border border-gray-100 text-center">
-          <h3 class="text-xl font-display text-gray-900 mb-2">Surrounding Areas</h3>
-          <p class="text-sm text-gray-500" style="line-height: 1.7;">We service the wider East Gippsland region. Not sure if we cover your area? Just give us a call and we'll sort it out.</p>
-        </div>
-      </div>
-
-      <div class="mt-12 text-center">
-        <p class="text-brand font-semibold text-xs tracking-[0.2em] uppercase mb-6">Your Local Carpenter, Town by Town</p>
-        <div class="flex flex-wrap justify-center gap-3">
-          <a href="/carpentry-bairnsdale" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Bairnsdale</a>
-          <a href="/carpentry-lakes-entrance" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Lakes Entrance</a>
-          <a href="/carpentry-paynesville" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Paynesville</a>
-          <a href="/carpentry-sale" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Sale</a>
-          <a href="/carpentry-stratford" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Stratford</a>
-          <a href="/carpentry-metung" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Metung</a>
-          <a href="/carpentry-nicholson" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Nicholson</a>
-          <a href="/carpentry-eagle-point" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Eagle Point</a>
-          <a href="/carpentry-lucknow" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Lucknow</a>
-          <a href="/carpentry-lindenow" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Lindenow</a>
-        </div>
-      </div>
-
-      <div class="mt-12 text-center">
-        <p class="text-brand font-semibold text-xs tracking-[0.2em] uppercase mb-6">Decks &amp; Pergolas, Town by Town</p>
-        <div class="flex flex-wrap justify-center gap-3">
-          <a href="/decks-pergolas-bairnsdale" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Bairnsdale</a>
-          <a href="/decks-pergolas-lakes-entrance" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Lakes Entrance</a>
-          <a href="/decks-pergolas-paynesville" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Paynesville</a>
-          <a href="/decks-pergolas-sale" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Sale</a>
-          <a href="/decks-pergolas-stratford" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Stratford</a>
-          <a href="/decks-pergolas-metung" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Metung</a>
-          <a href="/decks-pergolas-nicholson" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Nicholson</a>
-          <a href="/decks-pergolas-eagle-point" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Eagle Point</a>
-          <a href="/decks-pergolas-lucknow" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Lucknow</a>
-          <a href="/decks-pergolas-lindenow" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Lindenow</a>
-        </div>
-      </div>
-
-      <div class="mt-12 text-center">
-        <p class="text-brand font-semibold text-xs tracking-[0.2em] uppercase mb-6">Bathroom Renovations, Town by Town</p>
-        <div class="flex flex-wrap justify-center gap-3">
-          <a href="/bathroom-renovations-bairnsdale" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Bairnsdale</a>
-          <a href="/bathroom-renovations-paynesville" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Paynesville</a>
-          <a href="/bathroom-renovations-sale" class="inline-block px-5 py-2.5 border border-gray-200 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors duration-200">Sale</a>
+  <!-- Call to action: a rounded photo panel with the logo, a headline and a two-part pill (Bricx free trial CTA) -->
+  <section class="xcta" aria-labelledby="cta-title">
+    <div class="xcta-panel">
+      <picture class="xcta-media">
+        <source media="(min-width: 768px)" type="image/webp" srcset="Assets/optimized/cta/deck-lake-view-wide-800.webp 800w, Assets/optimized/cta/deck-lake-view-wide-1200.webp 1200w" sizes="(min-width: 1520px) 1440px, calc(100vw - 5rem)" width="1200" height="565">
+        <img src="Assets/optimized/cta/deck-lake-view-tall-900.webp" srcset="Assets/optimized/cta/deck-lake-view-tall-600.webp 600w, Assets/optimized/cta/deck-lake-view-tall-900.webp 900w, Assets/optimized/cta/deck-lake-view-tall-1200.webp 1200w" sizes="calc(100vw - 2.5rem)" alt="" width="900" height="1125" loading="lazy" decoding="async">
+      </picture>
+      <img class="xcta-logo" src="Assets/optimized/Logo-clear-200.webp" srcset="Assets/optimized/Logo-clear-200.webp 200w, Assets/optimized/Logo-clear-400.webp 400w" sizes="96px" alt="NPD Building Solutions" width="200" height="88" loading="lazy" decoding="async">
+      <div class="xcta-body">
+        <h2 id="cta-title">Ready to start your next project?</h2>
+        <p>Get a free quote today. Call us directly, send an email, or message us on Facebook.</p>
+        <div class="xcta-pill">
+          <a class="xcta-ghost" href="#contact">Request a quote</a>
+          <a class="xcta-call" href="tel:0427278285">Call 0427 278 285</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="py-20 sm:py-28 relative overflow-hidden bg-black" aria-label="Call to action">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display text-white mb-6" style="letter-spacing: -0.03em;">Ready to Start Your Next Project?</h2>
-      <p class="text-lg text-white/90 mb-10 max-w-xl mx-auto" style="line-height: 1.7;">
-        Get a free quote today. Call us directly, send an email, or message us on Facebook.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="tel:0427278285" class="btn-primary inline-flex items-center justify-center gap-2 sm:gap-3 bg-brand hover:bg-brand-dark active:bg-brand-dark text-white font-bold text-base px-7 py-3.5 sm:text-lg sm:px-10 sm:py-5 transition-spring transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] shadow-floating">
-          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-          Call 0427 278 285
-        </a>
-        <a href="/contact" class="btn-secondary inline-flex items-center justify-center gap-2 sm:gap-3 bg-white hover:bg-gray-100 active:bg-gray-200 text-gray-900 font-semibold text-base px-7 py-3.5 sm:text-lg sm:px-10 sm:py-5 border border-white transition-spring transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]">
-          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          Request a Quote
-        </a>
+  <!-- Contact: heading and a details card on the left, the quote form on the right,
+       each field a bordered row like the Bricx FAQ items (Bricx trial questions) -->
+  <section id="contact" class="xcon" aria-labelledby="contact-title">
+    <div class="xcon-grid">
+      <div class="xcon-intro">
+        <h2 id="contact-title"><span class="xcon-soft">Request a free quote.</span> <span>Get in touch directly.</span></h2>
+        <p>Fill out the form and we'll get back to you within 24 hours. Or call directly for an immediate response. You can also reach us on Facebook Messenger.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- Contact Form Section -->
-  <section id="contact" class="bg-white">
-    <div class="grid lg:grid-cols-2">
-      <!-- Left: Form on brand background -->
-      <div class="bg-brand px-6 sm:px-12 lg:px-16 py-16 sm:py-20 lg:py-24">
-        <div class="max-w-lg ml-auto">
-          <p class="text-white/80 font-semibold text-sm tracking-wide uppercase mb-3">Send A Message</p>
-          <h2 class="text-3xl sm:text-4xl font-display text-white mb-10" style="letter-spacing: -0.03em;">Request A Free Quote</h2>
-
-          <form id="home-contact-form" action="https://formspree.io/f/maqpkepq" method="POST">
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-            <div class="grid sm:grid-cols-2 gap-5 mb-5">
-              <div>
-                <input type="text" id="form-name" name="name" required autocomplete="name" class="w-full px-4 py-3.5 border border-white/30 bg-white/10 text-sm text-white placeholder-white/60 transition-colors duration-200 focus:outline-none focus:border-white focus:bg-white/15" placeholder="Name*">
-              </div>
-              <div>
-                <input type="tel" id="form-phone" name="phone" required autocomplete="tel" class="w-full px-4 py-3.5 border border-white/30 bg-white/10 text-sm text-white placeholder-white/60 transition-colors duration-200 focus:outline-none focus:border-white focus:bg-white/15" placeholder="Phone*">
-              </div>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-5 mb-5">
-              <div>
-                <input type="email" id="form-email" name="email" autocomplete="email" class="w-full px-4 py-3.5 border border-white/30 bg-white/10 text-sm text-white placeholder-white/60 transition-colors duration-200 focus:outline-none focus:border-white focus:bg-white/15" placeholder="Email">
-              </div>
-              <div>
-                <select id="form-service" name="service" class="w-full px-4 py-3.5 border border-white/30 bg-white/10 text-sm text-white/60 transition-colors duration-200 focus:outline-none focus:border-white focus:bg-white/15 appearance-none" style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.6)' d='M6 8L1 3h10z'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 1rem center;">
-                  <option value="" class="text-gray-900 bg-white">Service*</option>
-                  <option value="general-carpentry" class="text-gray-900 bg-white">General Carpentry</option>
-                  <option value="bathroom-renovations" class="text-gray-900 bg-white">Bathroom Renovations</option>
-                  <option value="windows-doors" class="text-gray-900 bg-white">Windows & Door Replacements</option>
-                  <option value="decks-pergolas" class="text-gray-900 bg-white">Decks & Pergolas</option>
-                  <option value="tiling" class="text-gray-900 bg-white">Tiling</option>
-                  <option value="fencing-gates" class="text-gray-900 bg-white">Fencing, Gates & Pool Fencing</option>
-                  <option value="custom-work" class="text-gray-900 bg-white">Custom Work</option>
-                  <option value="other" class="text-gray-900 bg-white">Other / Not Sure</option>
-                </select>
-              </div>
-            </div>
-            <div class="mb-8">
-              <textarea id="form-message" name="message" rows="4" class="w-full px-4 py-3.5 border border-white/30 bg-white/10 text-sm text-white placeholder-white/60 transition-colors duration-200 focus:outline-none focus:border-white focus:bg-white/15 resize-none" placeholder="Message"></textarea>
-            </div>
-            <button type="submit" class="btn-primary inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 active:bg-gray-200 text-brand font-bold text-sm tracking-wide uppercase px-5 py-3 sm:px-8 sm:py-4 transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]">
-              Book Online
-            </button>
-          </form>
+      <form id="home-contact-form" class="xcon-form" action="https://formspree.io/f/maqpkepq" method="POST">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <div class="xcon-pair">
+          <label class="xcon-field" for="form-name">
+            <span class="xcon-lab">Name <span class="xcon-req" aria-hidden="true">*</span></span>
+            <input type="text" id="form-name" name="name" required autocomplete="name">
+          </label>
+          <label class="xcon-field" for="form-phone">
+            <span class="xcon-lab">Phone <span class="xcon-req" aria-hidden="true">*</span></span>
+            <input type="tel" id="form-phone" name="phone" required autocomplete="tel">
+          </label>
         </div>
-      </div>
-
-      <!-- Right: Contact Info -->
-      <div class="px-6 sm:px-12 lg:px-16 py-16 sm:py-20 lg:py-24 flex items-center">
-        <div class="max-w-lg">
-          <p class="text-brand font-semibold text-sm tracking-wide uppercase mb-3">Contact Details</p>
-          <h2 class="text-3xl sm:text-4xl font-display text-gray-900 mb-6" style="letter-spacing: -0.03em;">Get In Touch Directly</h2>
-          <p class="text-gray-600 mb-8" style="line-height: 1.7;">
-            Fill out the form and we'll get back to you within 24 hours. Or call directly for an immediate response. You can also reach us on Facebook Messenger.
-          </p>
-
-          <div class="space-y-5">
-            <a href="tel:0427278285" class="flex items-center gap-4 group">
-              <div class="w-12 h-12 bg-brand/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand/20 transition-colors duration-200">
-                <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              </div>
-              <div>
-                <p class="text-sm font-semibold text-gray-900">0427 278 285</p>
-                <p class="text-xs text-gray-400">Call or text anytime</p>
-              </div>
-            </a>
-            <a href="#" onclick="window.location='mailto:'+atob('bnBkYnVpbGRpbmdzb2x1dGlvbnNAb3V0bG9vay5jb20=');return false;" class="flex items-center gap-4 group">
-              <div class="w-12 h-12 bg-brand/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand/20 transition-colors duration-200">
-                <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              </div>
-              <div>
-                <p class="text-sm font-semibold text-gray-900"><span class="email-protect">npdbuildingsolutions<span class="at-sign">[at]</span>outlook.com</span></p>
-                <p class="text-xs text-gray-400">We'll respond within 24 hours</p>
-              </div>
-            </a>
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 bg-brand/10 flex items-center justify-center flex-shrink-0">
-                <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              </div>
-              <div>
-                <p class="text-sm font-semibold text-gray-900">Bairnsdale & Surrounding Areas</p>
-                <p class="text-xs text-gray-400">VIC, Australia</p>
-              </div>
-            </div>
-          </div>
+        <div class="xcon-pair">
+          <label class="xcon-field" for="form-email">
+            <span class="xcon-lab">Email</span>
+            <input type="email" id="form-email" name="email" autocomplete="email">
+          </label>
+          <label class="xcon-field xcon-pick" for="form-service">
+            <span class="xcon-lab">Service</span>
+            <select id="form-service" name="service">
+              <option value="">Choose a service</option>
+              <option value="general-carpentry">General Carpentry</option>
+              <option value="bathroom-renovations">Bathroom Renovations</option>
+              <option value="windows-doors">Windows &amp; Door Replacements</option>
+              <option value="decks-pergolas">Decks &amp; Pergolas</option>
+              <option value="tiling">Tiling</option>
+              <option value="fencing-gates">Fencing, Gates &amp; Pool Fencing</option>
+              <option value="custom-work">Custom Work</option>
+              <option value="other">Other / Not Sure</option>
+            </select>
+            <svg class="xcon-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </label>
         </div>
-      </div>
+        <label class="xcon-field xcon-msg" for="form-message">
+          <span class="xcon-lab">Message</span>
+          <textarea id="form-message" name="message" rows="4" placeholder="Tell us a little about the job"></textarea>
+        </label>
+        <div class="xcon-send">
+          <button type="submit" class="xcon-btn xcon-btn-dark">Request my free quote</button>
+          <p><span aria-hidden="true">*</span> Required. We'll get back to you within 24 hours.</p>
+        </div>
+      </form>
+
+      <aside class="xcon-card" aria-labelledby="contact-card-title">
+        <p id="contact-card-title" class="xcon-card-title">Prefer to talk?</p>
+        <p class="xcon-card-text">Call or text anytime for an immediate response. Based in Bairnsdale, working across the surrounding areas.</p>
+        <a class="xcon-btn xcon-btn-light" href="#" onclick="window.location='mailto:'+atob('bnBkYnVpbGRpbmdzb2x1dGlvbnNAb3V0bG9vay5jb20=');return false;"><span class="email-protect">npdbuildingsolutions<span class="at-sign">[at]</span>outlook.com</span></a>
+        <a class="xcon-btn xcon-btn-dark" href="tel:0427278285">Call 0427 278 285</a>
+      </aside>
     </div>
   </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-black py-12" role="contentinfo">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-        <div>
-          <div class="mb-4">
-            <picture><source type="image/webp" srcset="Assets/optimized/Logo-200.webp 200w, Assets/optimized/Logo-400.webp 400w" sizes="(max-width: 640px) 100vw, 800px"><img src="Assets/Logo.jpg" alt="NPD Building Solutions" width="797" height="386" loading="lazy" decoding="async" class="h-12 w-auto"></picture>
-          </div>
-          <p class="text-sm text-gray-300" style="line-height: 1.7;">Bairnsdale-based carpentry and renovations with 10+ years experience. Decks, pergolas, tiling, bathroom renovations, fencing, gates, custom work and more.</p>
-        </div>
-        <div>
-          <h3 class="text-sm font-semibold text-white uppercase tracking-wide mb-4">Quick Links</h3>
-          <nav class="space-y-2" aria-label="Footer navigation">
-            <a href="/services" class="block text-sm text-gray-300 hover:text-brand transition-colors duration-200">Services</a>
-            <a href="/about" class="block text-sm text-gray-300 hover:text-brand transition-colors duration-200">About</a>
-            <a href="/our-work" class="block text-sm text-gray-300 hover:text-brand transition-colors duration-200">Our Work</a>
-            <a href="/contact" class="block text-sm text-gray-300 hover:text-brand transition-colors duration-200">Contact</a>
-            <a href="/privacy" class="block text-sm text-gray-300 hover:text-brand transition-colors duration-200">Privacy Policy</a>
-          </nav>
-        </div>
-        <div>
-          <h3 class="text-sm font-semibold text-white uppercase tracking-wide mb-4">Service Areas</h3>
-          <nav class="space-y-2" aria-label="Service areas">
-            <a href="/" class="block text-sm text-gray-300 hover:text-brand transition-colors duration-200">Bairnsdale</a>
-            <a href="/sale" class="block text-sm text-gray-300 hover:text-brand transition-colors duration-200">Sale</a>
-            <a href="/paynesville" class="block text-sm text-gray-300 hover:text-brand transition-colors duration-200">Paynesville</a>
-            <a href="/lakes-entrance" class="block text-sm text-gray-300 hover:text-brand transition-colors duration-200">Lakes Entrance</a>
-          </nav>
-        </div>
-        <div>
-          <h3 class="text-sm font-semibold text-white uppercase tracking-wide mb-4">Contact</h3>
-          <div class="space-y-2">
-            <a href="tel:0427278285" class="flex items-center gap-2 text-sm text-gray-300 hover:text-brand transition-colors duration-200">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              0427 278 285
-            </a>
-            <a href="#" onclick="window.location='mailto:'+atob('bnBkYnVpbGRpbmdzb2x1dGlvbnNAb3V0bG9vay5jb20=');return false;" class="flex items-center gap-2 text-sm text-gray-300 hover:text-brand transition-colors duration-200">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              <span class="email-protect">npdbuildingsolutions<span class="at-sign">[at]</span>outlook.com</span>
-            </a>
-            <p class="flex items-center gap-2 text-sm text-gray-300">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              Bairnsdale & Surrounding Areas, VIC
-            </p>
-          </div>
-          <!-- Social Links -->
-          <div class="flex items-center gap-3 mt-4">
-            <a href="https://www.facebook.com/profile.php?id=61588392252999" target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-white/10 flex items-center justify-center hover:bg-brand transition-colors duration-200" aria-label="Follow NPD Building Solutions on Facebook">
-              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-          </div>
-        </div>
+  <!-- Footer: dark, logo and three link columns, then a hairline and a small caps row like the hero's -->
+  <footer class="xfoot" role="contentinfo">
+    <div class="xfoot-top">
+      <div class="xfoot-brand">
+        <img src="Assets/optimized/Logo-clear-200.webp" srcset="Assets/optimized/Logo-clear-200.webp 200w, Assets/optimized/Logo-clear-400.webp 400w" sizes="110px" alt="NPD Building Solutions" width="200" height="88" loading="lazy" decoding="async">
+        <p>Bairnsdale-based carpentry and renovations with 10+ years experience. Decks, pergolas, tiling, bathroom renovations, fencing, gates, custom work and more.</p>
       </div>
-      <div class="border-t border-white/10 pt-8 text-center">
-        <p class="text-xs text-gray-500">&copy; 2026 NPD Building Solutions. All rights reserved.</p>
+      <nav class="xfoot-col" aria-labelledby="foot-links-title">
+        <h2 id="foot-links-title">Quick links</h2>
+        <ul role="list">
+          <li><a href="/services">Services</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/our-work">Our Work</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="xfoot-col" aria-labelledby="foot-areas-title">
+        <h2 id="foot-areas-title">Service areas</h2>
+        <ul role="list">
+          <li><a href="/">Bairnsdale</a></li>
+          <li><a href="/sale">Sale</a></li>
+          <li><a href="/paynesville">Paynesville</a></li>
+          <li><a href="/lakes-entrance">Lakes Entrance</a></li>
+        </ul>
+      </nav>
+      <div class="xfoot-col">
+        <h2>Contact</h2>
+        <ul role="list">
+          <li><a href="tel:0427278285">0427 278 285</a></li>
+          <li><a href="#" onclick="window.location='mailto:'+atob('bnBkYnVpbGRpbmdzb2x1dGlvbnNAb3V0bG9vay5jb20=');return false;"><span class="email-protect">npdbuildingsolutions<span class="at-sign">[at]</span>outlook.com</span></a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61588392252999" target="_blank" rel="noopener noreferrer">Facebook<span class="xarea-sr"> (opens in a new tab)</span></a></li>
+          <li class="xfoot-plain">Bairnsdale &amp; Surrounding Areas, VIC</li>
+        </ul>
       </div>
+    </div>
+    <div class="xfoot-bottom">
+      <p>&copy; 2026 NPD Building Solutions. All rights reserved.</p>
+      <a href="/privacy">Privacy policy</a>
     </div>
   </footer>
 
