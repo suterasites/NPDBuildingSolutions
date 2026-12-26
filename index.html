@@ -410,10 +410,110 @@
       .xhero-form { width: min(28.75rem, 36vw); flex: none; margin-bottom: 0.15em; }
       .xhero-foot { margin-top: 2.5rem; padding-top: 1.9rem; font-size: 0.8125rem; }
     }
+    /* Services: numbered hairline accordion (Bricx service offerings) */
+    .xsvc {
+      --x-soft: #9a8a76; --x-mute: #6e645a; --x-line: rgba(10, 9, 5, 0.1);
+      background: #fff; color: var(--x-ink);
+      padding: clamp(4rem, 6.1vw, 5.5rem) 0;
+      font-family: 'NPD Inter', 'Inter', system-ui, sans-serif;
+    }
+    .xsvc-head {
+      display: flex; flex-direction: column; gap: 1.5rem;
+      padding: 0 var(--x-gutter) clamp(2.5rem, 4.4vw, 4rem);
+    }
+    .xsvc h2 {
+      margin: 0;
+      font-family: inherit; font-weight: 500; text-transform: none;
+      font-size: clamp(2rem, 2.4vw + 0.9rem, 3.25rem);
+      line-height: 1.06; letter-spacing: -0.035em;
+      color: var(--x-ink);
+    }
+    .xsvc h2 span { display: block; text-wrap: balance; }
+    .xsvc h2 .xsvc-soft { color: var(--x-soft); }
+    .xsvc-aside { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .xsvc-aside p { margin: 0; max-width: 25rem; font-size: 0.9375rem; line-height: 1.4; color: var(--x-mute); text-wrap: pretty; }
+    .xsvc-all {
+      display: inline-flex; align-items: center; height: 2.75rem; padding: 0 1.1rem;
+      border-radius: 999px; background: var(--x-ink); color: #fff; text-decoration: none;
+      font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap;
+      transition: transform 0.25s var(--x-ease);
+    }
+    .xsvc-all:hover { background: var(--x-umber); }
+    .xsvc-all:active { transform: scale(0.97); }
+    .xsvc-all:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+
+    .xsvc-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--x-line); }
+    .xsvc-item { border-bottom: 1px solid var(--x-line); }
+    .xsvc-item h3 { margin: 0; font: inherit; text-transform: none; letter-spacing: normal; }
+    .xsvc-toggle {
+      display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: center; column-gap: 0.5rem;
+      width: 100%; padding: 1.5rem var(--x-gutter);
+      background: none; border: 0; color: inherit; cursor: pointer; text-align: left;
+      font: inherit;
+    }
+    .xsvc-num { font-size: 0.875rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+    .xsvc-name { font-size: clamp(1.375rem, 1.1vw + 1.05rem, 2rem); font-weight: 400; line-height: 1.2; letter-spacing: -0.03em; }
+    .xsvc-icon { position: relative; width: 1.25rem; height: 1.25rem; }
+    .xsvc-icon::before, .xsvc-icon::after {
+      content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 1.5px; margin-top: -0.75px;
+      background: currentColor; border-radius: 1px;
+      transition: transform 0.3s var(--x-ease);
+    }
+    .xsvc-icon::after { transform: rotate(90deg); }
+    .xsvc-toggle[aria-expanded="true"] .xsvc-icon::after { transform: rotate(0deg); }
+    .xsvc-toggle:hover .xsvc-num, .xsvc-toggle:hover .xsvc-name, .xsvc-toggle:hover .xsvc-icon { opacity: 0.68; }
+    .xsvc-toggle:active .xsvc-num, .xsvc-toggle:active .xsvc-name, .xsvc-toggle:active .xsvc-icon { opacity: 0.5; }
+    .xsvc-toggle:focus-visible { outline: 2px solid var(--x-accent); outline-offset: -2px; }
+
+    .xsvc-panel { padding: 0 var(--x-gutter) 2rem; }
+    .xsvc-panel[hidden] { display: none; }
+    .xsvc-panel-in { display: grid; gap: 1.75rem; }
+    .xsvc-panel.is-anim .xsvc-panel-in { animation: xsvc-in 0.4s var(--x-ease) both; }
+    @keyframes xsvc-in { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+    .xsvc-fig { margin: 0; }
+    .xsvc-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.5rem; background: #f2efea; }
+    .xsvc-fig figcaption {
+      margin-top: 0.75rem; font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.01em; text-transform: uppercase;
+      color: var(--x-mute);
+    }
+    .xsvc-copy p { margin: 0; max-width: 30rem; font-size: 1.0625rem; line-height: 1.45; letter-spacing: -0.01em; }
+    .xsvc-copy ul { margin: 1.5rem 0 0; padding: 0 0 0 1.25rem; list-style: disc; color: var(--x-mute); font-size: 1rem; line-height: 1.5; }
+    .xsvc-copy li::marker { color: var(--x-soft); }
+    .xsvc-more {
+      display: inline-block; margin-top: 1.75rem; color: var(--x-ink); font-size: 1rem; letter-spacing: -0.01em;
+      text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+    }
+    .xsvc-more:hover { opacity: 0.68; }
+    .xsvc-more:active { opacity: 0.5; }
+    .xsvc-more:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 3px; border-radius: 2px; }
+
+    @media (min-width: 480px) {
+      .xsvc-fig figcaption { font-size: 0.75rem; }
+    }
+    @media (min-width: 768px) {
+      .xsvc-panel-in { grid-template-columns: 38.5% minmax(0, 1fr); column-gap: 7.3%; align-items: start; }
+    }
+    @media (min-width: 900px) {
+      .xsvc-head { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 3rem; }
+      .xsvc-aside { align-items: flex-end; text-align: right; padding-top: 0.3rem; }
+    }
+    @media (min-width: 1024px) {
+      .xsvc-toggle { grid-template-columns: 6.125rem minmax(0, 1fr) auto; column-gap: 0; padding: 2.4rem var(--x-gutter); }
+      .xsvc-num { font-size: 1.125rem; }
+      .xsvc-icon { width: 1.5rem; height: 1.5rem; }
+      .xsvc-panel { padding-bottom: 2.5rem; }
+      .xsvc-copy p { font-size: 1.125rem; }
+      .xsvc-copy ul { margin-top: 2.25rem; font-size: 1.125rem; line-height: 1.55; }
+      .xsvc-more { margin-top: 2.5rem; font-size: 1.125rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .xbar, .xbar::before, .xbar-panel, .xbar-drawer, .xbar-call, .xhero-btn, .xbar-link svg { transition: none; }
+      .xsvc-all, .xsvc-icon::before, .xsvc-icon::after { transition: none; }
+      .xsvc-panel.is-anim .xsvc-panel-in { animation: none; }
     }
   </style>
+  <noscript><style>.xsvc-panel[hidden]{display:block}</style></noscript>
   <!-- Sutera lead events (GA4) -->
   <script>/* SUTERA_LEAD_EVENTS */
   (function(){
@@ -575,74 +675,171 @@
   </header>
 
 
-  <!-- Services Section -->
-  <section id="services" class="py-20 sm:py-28 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <h2 class="text-3xl sm:text-[2.75rem] font-display text-gray-900 mb-4" style="letter-spacing: -0.03em; line-height: 1.15;">Services you can depend on when you call us</h2>
-        <p class="text-gray-500 text-base" style="line-height: 1.7;">From general carpentry to full bathroom renovations, we deliver high-quality building solutions across Bairnsdale and surrounding areas.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <!-- Service Card 1: General Carpentry -->
-        <article class="group bg-white rounded-2xl overflow-hidden transition-transform duration-300 hover:-translate-y-1" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);">
-          <div class="relative overflow-hidden h-56">
-            <picture><source type="image/webp" srcset="Assets/optimized/Composite%20Deck%20and%20Verandah-400.webp 400w, Assets/optimized/Composite%20Deck%20and%20Verandah-800.webp 800w" sizes="(max-width: 640px) 100vw, 800px"><img src="Assets/Composite Deck and Verandah.jpg" alt="General carpentry work by NPD Building Solutions" width="1600" height="1200" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);"></picture>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
-            <div class="absolute inset-0 bg-brand/10 mix-blend-multiply"></div>
-          </div>
-          <div class="p-6 pb-8">
-            <h3 class="text-xl font-display text-gray-900 mb-2">General Carpentry</h3>
-            <p class="text-gray-500 text-sm mb-5" style="line-height: 1.7;">Over 10 years of experience in all aspects of carpentry. Precision and quality on every job, from structural work to finishing details.</p>
-            <a href="/general-carpentry" class="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-dark transition-colors duration-200">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              Read more about general carpentry
-            </a>
-          </div>
-        </article>
-
-        <!-- Service Card 2: Bathroom Renovations -->
-        <article class="group bg-white rounded-2xl overflow-hidden transition-transform duration-300 hover:-translate-y-1" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);">
-          <div class="relative overflow-hidden h-56">
-            <picture><source type="image/webp" srcset="Assets/optimized/Bathroom%20Renovation%20-%20Modern%20Shower%20and%20Vanity-400.webp 400w, Assets/optimized/Bathroom%20Renovation%20-%20Modern%20Shower%20and%20Vanity-800.webp 800w" sizes="(max-width: 640px) 100vw, 800px"><img src="Assets/Bathroom Renovation - Modern Shower and Vanity.jpg" alt="Bathroom renovation by NPD Building Solutions" width="1200" height="1600" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);"></picture>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
-            <div class="absolute inset-0 bg-brand/10 mix-blend-multiply"></div>
-          </div>
-          <div class="p-6 pb-8">
-            <h3 class="text-xl font-display text-gray-900 mb-2">Bathroom Renovations</h3>
-            <p class="text-gray-500 text-sm mb-5" style="line-height: 1.7;">16 quality bathrooms in 14 months alongside Cutting Edge Constructions. Full renovations with tiling, waterproofing, and fit-out.</p>
-            <a href="/bathroom-renovations" class="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-dark transition-colors duration-200">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              Read more about bathroom renovations
-            </a>
-          </div>
-        </article>
-
-        <!-- Service Card 3: Decks & Pergolas -->
-        <article class="group bg-white rounded-2xl overflow-hidden transition-transform duration-300 hover:-translate-y-1" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);">
-          <div class="relative overflow-hidden h-56">
-            <picture><source type="image/webp" srcset="Assets/optimized/Pergola%20Build-400.webp 400w, Assets/optimized/Pergola%20Build-800.webp 800w" sizes="(max-width: 640px) 100vw, 800px"><img src="Assets/Pergola Build.jpg" alt="Deck and pergola build by NPD Building Solutions" width="1536" height="2048" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);"></picture>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
-            <div class="absolute inset-0 bg-brand/10 mix-blend-multiply"></div>
-          </div>
-          <div class="p-6 pb-8">
-            <h3 class="text-xl font-display text-gray-900 mb-2">Decks & Pergolas</h3>
-            <p class="text-gray-500 text-sm mb-5" style="line-height: 1.7;">Custom-built decks and pergolas designed to suit your home and lifestyle. Quality materials and solid craftsmanship built to last.</p>
-            <a href="/decks-pergolas" class="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-dark transition-colors duration-200">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              Read more about decks and pergolas
-            </a>
-          </div>
-        </article>
-      </div>
-
-      <!-- View All Button -->
-      <div class="text-center mt-12">
-        <a href="/services" class="inline-flex items-center justify-center gap-2 text-white font-semibold text-sm tracking-wide px-8 py-3.5 bg-brand rounded-full hover:bg-brand-dark active:bg-brand-dark transition-colors duration-200" style="box-shadow: 0 2px 12px rgba(232,113,10,0.3);">
-          View All
-        </a>
+  <!-- Services: numbered hairline accordion, one service open at a time -->
+  <section id="services" class="xsvc" aria-labelledby="services-title">
+    <div class="xsvc-head">
+      <h2 id="services-title"><span class="xsvc-soft">Services you can depend on</span> <span>when you call us</span></h2>
+      <div class="xsvc-aside">
+        <p>From general carpentry to full bathroom renovations, we deliver high-quality building solutions across Bairnsdale and surrounding areas.</p>
+        <a href="/services" class="xsvc-all">View all services</a>
       </div>
     </div>
+
+    <ol class="xsvc-list" id="services-list">
+      <li class="xsvc-item">
+        <h3><button type="button" class="xsvc-toggle" id="svc-btn-1" aria-expanded="true" aria-controls="svc-panel-1"><span class="xsvc-num" aria-hidden="true">(01)</span><span class="xsvc-name">General Carpentry</span><span class="xsvc-icon" aria-hidden="true"></span></button></h3>
+        <div class="xsvc-panel" id="svc-panel-1" role="region" aria-labelledby="svc-btn-1">
+          <div class="xsvc-panel-in">
+            <figure class="xsvc-fig">
+              <img src="Assets/optimized/services/paynesville-deck-carport-900.webp" srcset="Assets/optimized/services/paynesville-deck-carport-600.webp 600w, Assets/optimized/services/paynesville-deck-carport-900.webp 900w, Assets/optimized/services/paynesville-deck-carport-1200.webp 1200w" sizes="(min-width: 768px) 38vw, 100vw" alt="Second floor deck and carport built in Paynesville by NPD Building Solutions" width="1200" height="900" loading="lazy" decoding="async">
+              <figcaption>Second floor deck and carport, Paynesville</figcaption>
+            </figure>
+            <div class="xsvc-copy">
+              <p>Over 10 years of experience in all aspects of carpentry. Precision and quality on every job, from structural work to finishing details.</p>
+              <ul>
+                <li>Structural carpentry, framing and roof work</li>
+                <li>Repairs, maintenance and restoration</li>
+                <li>Interior fit-outs and finishing details</li>
+                <li>Door and window installation</li>
+              </ul>
+              <a href="/general-carpentry" class="xsvc-more">Read more about general carpentry</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="xsvc-item">
+        <h3><button type="button" class="xsvc-toggle" id="svc-btn-2" aria-expanded="false" aria-controls="svc-panel-2"><span class="xsvc-num" aria-hidden="true">(02)</span><span class="xsvc-name">Bathroom Renovations</span><span class="xsvc-icon" aria-hidden="true"></span></button></h3>
+        <div class="xsvc-panel" id="svc-panel-2" role="region" aria-labelledby="svc-btn-2" hidden>
+          <div class="xsvc-panel-in">
+            <figure class="xsvc-fig">
+              <img src="Assets/optimized/services/modern-shower-vanity-900.webp" srcset="Assets/optimized/services/modern-shower-vanity-600.webp 600w, Assets/optimized/services/modern-shower-vanity-900.webp 900w, Assets/optimized/services/modern-shower-vanity-1200.webp 1200w" sizes="(min-width: 768px) 38vw, 100vw" alt="Bathroom renovation with a modern shower and vanity by NPD Building Solutions" width="1200" height="900" loading="lazy" decoding="async">
+              <figcaption>Modern shower and vanity</figcaption>
+            </figure>
+            <div class="xsvc-copy">
+              <p>16 quality bathrooms in 14 months alongside Cutting Edge Constructions. Full renovations with tiling, waterproofing, and fit-out.</p>
+              <ul>
+                <li>Complete bathroom renovations from start to finish</li>
+                <li>Professional tiling, waterproofing and fit-out</li>
+                <li>Plumbing coordination and fixture installation</li>
+                <li>High attention to detail on every renovation</li>
+              </ul>
+              <a href="/bathroom-renovations" class="xsvc-more">Read more about bathroom renovations</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="xsvc-item">
+        <h3><button type="button" class="xsvc-toggle" id="svc-btn-3" aria-expanded="false" aria-controls="svc-panel-3"><span class="xsvc-num" aria-hidden="true">(03)</span><span class="xsvc-name">Windows &amp; Door Replacements</span><span class="xsvc-icon" aria-hidden="true"></span></button></h3>
+        <div class="xsvc-panel" id="svc-panel-3" role="region" aria-labelledby="svc-btn-3" hidden>
+          <div class="xsvc-panel-in">
+            <figure class="xsvc-fig">
+              <img src="Assets/optimized/services/deck-french-doors-900.webp" srcset="Assets/optimized/services/deck-french-doors-600.webp 600w, Assets/optimized/services/deck-french-doors-900.webp 900w, Assets/optimized/services/deck-french-doors-1200.webp 1200w" sizes="(min-width: 768px) 38vw, 100vw" alt="Composite deck with French doors built by NPD Building Solutions" width="1200" height="900" loading="lazy" decoding="async">
+              <figcaption>Composite deck with French doors</figcaption>
+            </figure>
+            <div class="xsvc-copy">
+              <p>A complete window and door replacement service. We handle the install, fit new architraves around every opening, and bring in professional painters to finish it off.</p>
+              <ul>
+                <li>Window replacement and new installation</li>
+                <li>Interior and exterior door replacement</li>
+                <li>New architraves fitted around every opening</li>
+                <li>Professional painting included</li>
+              </ul>
+              <a href="/windows-doors" class="xsvc-more">Read more about windows and doors</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="xsvc-item">
+        <h3><button type="button" class="xsvc-toggle" id="svc-btn-4" aria-expanded="false" aria-controls="svc-panel-4"><span class="xsvc-num" aria-hidden="true">(04)</span><span class="xsvc-name">Decks &amp; Pergolas</span><span class="xsvc-icon" aria-hidden="true"></span></button></h3>
+        <div class="xsvc-panel" id="svc-panel-4" role="region" aria-labelledby="svc-btn-4" hidden>
+          <div class="xsvc-panel-in">
+            <figure class="xsvc-fig">
+              <img src="Assets/optimized/services/covered-deck-garden-900.webp" srcset="Assets/optimized/services/covered-deck-garden-600.webp 600w, Assets/optimized/services/covered-deck-garden-900.webp 900w, Assets/optimized/services/covered-deck-garden-1200.webp 1200w" sizes="(min-width: 768px) 38vw, 100vw" alt="Covered composite deck looking out over the garden, built by NPD Building Solutions" width="1200" height="900" loading="lazy" decoding="async">
+              <figcaption>Covered composite deck with a garden outlook</figcaption>
+            </figure>
+            <div class="xsvc-copy">
+              <p>Custom-built decks and pergolas designed to suit your home and lifestyle. Quality materials and solid craftsmanship built to last.</p>
+              <ul>
+                <li>Timber and composite decking options</li>
+                <li>Custom pergola design and construction</li>
+                <li>Outdoor entertaining and alfresco areas</li>
+                <li>Repairs, restoring and refinishing existing decks</li>
+              </ul>
+              <a href="/decks-pergolas" class="xsvc-more">Read more about decks and pergolas</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="xsvc-item">
+        <h3><button type="button" class="xsvc-toggle" id="svc-btn-5" aria-expanded="false" aria-controls="svc-panel-5"><span class="xsvc-num" aria-hidden="true">(05)</span><span class="xsvc-name">High-Quality Tiling</span><span class="xsvc-icon" aria-hidden="true"></span></button></h3>
+        <div class="xsvc-panel" id="svc-panel-5" role="region" aria-labelledby="svc-btn-5" hidden>
+          <div class="xsvc-panel-in">
+            <figure class="xsvc-fig">
+              <img src="Assets/optimized/services/qld-shower-vanity-900.webp" srcset="Assets/optimized/services/qld-shower-vanity-600.webp 600w, Assets/optimized/services/qld-shower-vanity-900.webp 900w, Assets/optimized/services/qld-shower-vanity-1200.webp 1200w" sizes="(min-width: 768px) 38vw, 100vw" alt="Terrazzo tiled shower and timber vanity from the Queensland renovation by NPD Building Solutions" width="1200" height="900" loading="lazy" decoding="async">
+              <figcaption>Tiled shower and vanity, Queensland renovation</figcaption>
+            </figure>
+            <div class="xsvc-copy">
+              <p>Precision tiling for bathrooms, kitchens, laundries and outdoor areas. Clean lines, proper prep and a finish you can be proud of.</p>
+              <ul>
+                <li>Floor and wall tiling for any room</li>
+                <li>Bathroom and kitchen splashback tiling</li>
+                <li>Waterproofing and surface preparation</li>
+                <li>Outdoor and patio tiling</li>
+              </ul>
+              <a href="/tiling" class="xsvc-more">Read more about tiling</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="xsvc-item">
+        <h3><button type="button" class="xsvc-toggle" id="svc-btn-6" aria-expanded="false" aria-controls="svc-panel-6"><span class="xsvc-num" aria-hidden="true">(06)</span><span class="xsvc-name">Fencing, Gates &amp; Pool Fencing</span><span class="xsvc-icon" aria-hidden="true"></span></button></h3>
+        <div class="xsvc-panel" id="svc-panel-6" role="region" aria-labelledby="svc-btn-6" hidden>
+          <div class="xsvc-panel-in">
+            <figure class="xsvc-fig">
+              <img src="Assets/optimized/services/paynesville-waterfront-deck-900.webp" srcset="Assets/optimized/services/paynesville-waterfront-deck-600.webp 600w, Assets/optimized/services/paynesville-waterfront-deck-900.webp 900w, Assets/optimized/services/paynesville-waterfront-deck-1200.webp 1200w" sizes="(min-width: 768px) 38vw, 100vw" alt="Waterfront composite deck with frameless glass balustrade in Paynesville by NPD Building Solutions" width="1200" height="900" loading="lazy" decoding="async">
+              <figcaption>Frameless glass balustrade, Paynesville</figcaption>
+            </figure>
+            <div class="xsvc-copy">
+              <p>Durable fencing and gates built to secure your property and look great. We also install compliant pool fencing to keep your family safe and meet local regulations.</p>
+              <ul>
+                <li>Timber and Colorbond fencing</li>
+                <li>Custom gates, entries and driveways</li>
+                <li>Compliant pool fencing and safety gates</li>
+                <li>Fence repairs and replacement</li>
+              </ul>
+              <a href="/fencing-gates" class="xsvc-more">Read more about fencing and gates</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="xsvc-item">
+        <h3><button type="button" class="xsvc-toggle" id="svc-btn-7" aria-expanded="false" aria-controls="svc-panel-7"><span class="xsvc-num" aria-hidden="true">(07)</span><span class="xsvc-name">Custom Work</span><span class="xsvc-icon" aria-hidden="true"></span></button></h3>
+        <div class="xsvc-panel" id="svc-panel-7" role="region" aria-labelledby="svc-btn-7" hidden>
+          <div class="xsvc-panel-in">
+            <figure class="xsvc-fig">
+              <img src="Assets/optimized/services/qld-kitchen-balcony-900.webp" srcset="Assets/optimized/services/qld-kitchen-balcony-600.webp 600w, Assets/optimized/services/qld-kitchen-balcony-900.webp 900w, Assets/optimized/services/qld-kitchen-balcony-1200.webp 1200w" sizes="(min-width: 768px) 38vw, 100vw" alt="Kitchen with a fluted island bench from the Queensland renovation by NPD Building Solutions" width="1200" height="900" loading="lazy" decoding="async">
+              <figcaption>Fluted island bench, Queensland renovation</figcaption>
+            </figure>
+            <div class="xsvc-copy">
+              <p>Got a unique project in mind? We love a challenge. From custom joinery to one-off builds, we'll work with you to bring your vision to life.</p>
+              <ul>
+                <li>Custom joinery and cabinetry</li>
+                <li>Bespoke builds and feature pieces</li>
+                <li>Shelving, storage and built-in solutions</li>
+                <li>Tailored to your exact requirements</li>
+              </ul>
+              <a href="/custom-work" class="xsvc-more">Read more about custom work</a>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
   </section>
 
   <!-- About / Why Choose Us -->
@@ -1274,6 +1471,31 @@
       function tick() { el.textContent = fmt.format(new Date()); }
       tick();
       setInterval(tick, 1000);
+    })();
+  </script>
+
+  <!-- Services accordion: one open at a time, the pressed row stays where it was -->
+  <script>
+    (function () {
+      var list = document.getElementById('services-list');
+      if (!list) return;
+      var btns = list.querySelectorAll('.xsvc-toggle');
+      function set(btn, open, anim) {
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.hidden = !open;
+        panel.classList.toggle('is-anim', !!(open && anim));
+      }
+      list.addEventListener('click', function (e) {
+        var btn = e.target.closest('.xsvc-toggle');
+        if (!btn) return;
+        var before = btn.getBoundingClientRect().top;
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        for (var i = 0; i < btns.length; i++) { if (btns[i] !== btn) set(btns[i], false, false); }
+        set(btn, open, true);
+        var shift = btn.getBoundingClientRect().top - before;
+        if (Math.abs(shift) > 1) window.scrollBy({ top: shift, left: 0, behavior: 'instant' });
+      });
     })();
   </script>
 
