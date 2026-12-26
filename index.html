@@ -507,10 +507,80 @@
       .xsvc-more { margin-top: 2.5rem; font-size: 1.125rem; }
     }
 
+    /* Why choose us: centred story column with two photos at its sides (Bricx human connection) */
+    .xwhy {
+      --x-soft: #9a8a76; --x-mute: #6e645a; --x-line: rgba(10, 9, 5, 0.1);
+      background: #fff; color: var(--x-ink);
+      padding: clamp(4.5rem, 8.3vw, 8rem) var(--x-gutter);
+      font-family: 'NPD Inter', 'Inter', system-ui, sans-serif;
+    }
+    .xwhy-grid { display: grid; gap: 3.5rem; max-width: 35.5rem; margin: 0 auto; }
+    .xwhy h2 {
+      margin: 0;
+      font-family: inherit; font-weight: 500; text-transform: none;
+      font-size: clamp(2rem, 2.4vw + 0.9rem, 3.25rem);
+      line-height: 1.06; letter-spacing: -0.035em;
+      color: var(--x-ink);
+    }
+    .xwhy h2 span { display: block; text-wrap: balance; }
+    .xwhy h2 .xwhy-soft { color: var(--x-soft); }
+    .xwhy-copy p { margin: 1.5rem 0 0; font-size: 1.0625rem; line-height: 1.65; letter-spacing: -0.01em; color: #3a342e; text-wrap: pretty; }
+    .xwhy-copy h2 + p { margin-top: 2rem; }
+    .xwhy-facts {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem;
+      margin: 2.5rem 0 0; padding: 1.5rem 0 0; list-style: none; border-top: 1px solid var(--x-line);
+    }
+    .xwhy-facts li { display: flex; flex-direction: column; gap: 0.5rem; }
+    .xwhy-num { font-size: clamp(1.75rem, 0.9vw + 1.45rem, 2.25rem); font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .xwhy-label { font-size: 0.8125rem; line-height: 1.4; color: var(--x-mute); text-wrap: balance; }
+    .xwhy-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+    .xwhy-btn {
+      display: inline-flex; align-items: center; gap: 0.55rem; height: 2.75rem; padding: 0 1.15rem;
+      border-radius: 999px; text-decoration: none;
+      font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap;
+      transition: transform 0.25s var(--x-ease);
+    }
+    .xwhy-btn svg { width: 1.05rem; height: 1.05rem; flex: none; }
+    .xwhy-btn-dark { background: var(--x-ink); color: #fff; }
+    .xwhy-btn-dark:hover { background: var(--x-umber); }
+    .xwhy-btn-light { background: #f2efea; color: var(--x-ink); }
+    .xwhy-btn-light:hover { background: #e7e1d8; }
+    .xwhy-btn:active { transform: scale(0.97); }
+    .xwhy-btn:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+    .xwhy-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .xwhy-photo { margin: 0; }
+    .xwhy-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0.5rem; background: #f2efea; }
+    .xwhy-photo figcaption {
+      margin-top: 0.75rem; font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.01em; text-transform: uppercase;
+      color: var(--x-mute); text-wrap: balance;
+    }
+    @media (max-width: 419.98px) {
+      .xwhy-cta { gap: 0.5rem; }
+      .xwhy-btn { padding: 0 0.95rem; gap: 0.45rem; font-size: 0.9375rem; }
+    }
+    @media (min-width: 480px) {
+      .xwhy-photo figcaption { font-size: 0.75rem; }
+    }
+    @media (min-width: 1024px) {
+      .xwhy-copy p { font-size: 1.125rem; }
+    }
+    @media (min-width: 75rem) {
+      .xwhy-grid {
+        max-width: 90rem; gap: 0 3rem; align-items: start;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 35.5rem) minmax(0, 1fr);
+      }
+      .xwhy-copy { grid-column: 2; grid-row: 1; }
+      .xwhy-photos { display: contents; }
+      .xwhy-photo { width: clamp(12rem, 16vw, 16.5rem); }
+      .xwhy-photo-a { grid-column: 3; grid-row: 1; justify-self: end; }
+      .xwhy-photo-b { grid-column: 1; grid-row: 1; justify-self: start; margin-top: 13rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .xbar, .xbar::before, .xbar-panel, .xbar-drawer, .xbar-call, .xhero-btn, .xbar-link svg { transition: none; }
       .xsvc-all, .xsvc-icon::before, .xsvc-icon::after { transition: none; }
       .xsvc-panel.is-anim .xsvc-panel-in { animation: none; }
+      .xwhy-btn { transition: none; }
     }
   </style>
   <noscript><style>.xsvc-panel[hidden]{display:block}</style></noscript>
@@ -843,62 +913,31 @@
   </section>
 
   <!-- About / Why Choose Us -->
-  <section id="about" class="pt-20 sm:pt-28 pb-20 sm:pb-28 bg-brand relative grain overflow-hidden">
-    <!-- Subtle texture overlay -->
-    <div class="absolute inset-0 opacity-[0.04]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');"></div>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <!-- Image -->
-        <div class="relative">
-          <div class="overflow-hidden rounded-xl" style="box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
-            <div class="relative">
-              <picture><source type="image/webp" srcset="Assets/optimized/Paynesville%202nd%20floor%20deck%20-%20carport%20in%20conjunction%20with%20cutting-edge%20constructions-400.webp 400w, Assets/optimized/Paynesville%202nd%20floor%20deck%20-%20carport%20in%20conjunction%20with%20cutting-edge%20constructions-800.webp 800w, Assets/optimized/Paynesville%202nd%20floor%20deck%20-%20carport%20in%20conjunction%20with%20cutting-edge%20constructions-1600.webp 1600w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1600px"><img src="Assets/Paynesville 2nd floor deck - carport in conjunction with cutting-edge constructions.jpg" alt="NPD Building Solutions renovation work" width="3024" height="4032" loading="lazy" decoding="async" class="w-full h-[400px] sm:h-[500px] object-cover"></picture>
-              <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-              <div class="absolute inset-0 bg-brand/10 mix-blend-multiply"></div>
-            </div>
-          </div>
+  <section id="about" class="xwhy" aria-labelledby="why-title">
+    <div class="xwhy-grid">
+      <div class="xwhy-copy">
+        <h2 id="why-title"><span class="xwhy-soft">Quality work,</span> <span>honest service</span></h2>
+        <p>NPD Building Solutions is a carpentry and renovations business based in Bairnsdale, VIC. We started with a simple idea: deliver quality workmanship, pay attention to the details, and treat every job like it's our own home.</p>
+        <p>We're not the biggest outfit in town, and that's by design. When you hire NPD, you get experienced tradespeople who care about the outcome, not a crew that rushes through to get to the next job.</p>
+        <ul class="xwhy-facts">
+          <li><span class="xwhy-num">10+</span><span class="xwhy-label">Years experience</span></li>
+          <li><span class="xwhy-num">16</span><span class="xwhy-label">Bathrooms in 14 months</span></li>
+          <li><span class="xwhy-num">1</span><span class="xwhy-label">Team for the whole job</span></li>
+        </ul>
+        <div class="xwhy-cta">
+          <a href="#contact" class="xwhy-btn xwhy-btn-dark">Get a free quote</a>
+          <a href="tel:0427278285" class="xwhy-btn xwhy-btn-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg>Call 0427 278 285</a>
         </div>
-
-        <!-- Content -->
-        <div>
-          <p class="text-white/70 font-semibold text-sm tracking-wide uppercase mb-3">Why Choose Us</p>
-          <h2 class="text-3xl sm:text-4xl font-display text-white mb-6" style="letter-spacing: -0.03em;">Quality You Can Trust</h2>
-          <p class="text-white/80 mb-8" style="line-height: 1.7;">
-            NPD Building Solutions is a carpentry and renovations business based in Bairnsdale, VIC, with over 10 years of experience. We position ourselves as your all-round building solution, covering everything from general carpentry and tiling to full bathroom renovations, decks, pergolas, fencing, and custom work. Our reputation has been built on quality workmanship, attention to detail, and service with a smile.
-          </p>
-
-          <div class="space-y-6">
-            <div class="flex gap-4">
-              <div class="w-10 h-10 bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5 rounded-lg">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              </div>
-              <div>
-                <h3 class="font-semibold text-white mb-1">10+ Years Experience</h3>
-                <p class="text-sm text-white/70" style="line-height: 1.7;">Over a decade of hands-on experience in carpentry and renovations across Bairnsdale and surrounding areas. We know what works and we do it right.</p>
-              </div>
-            </div>
-
-            <div class="flex gap-4">
-              <div class="w-10 h-10 bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5 rounded-lg">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </div>
-              <div>
-                <h3 class="font-semibold text-white mb-1">Attention to Detail</h3>
-                <p class="text-sm text-white/70" style="line-height: 1.7;">We take pride in the finish. Every cut, every tile, every joint is done with care. It's the small things that make the difference between good and great.</p>
-              </div>
-            </div>
-
-            <div class="flex gap-4">
-              <div class="w-10 h-10 bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5 rounded-lg">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              </div>
-              <div>
-                <h3 class="font-semibold text-white mb-1">Bairnsdale & Surrounding Areas</h3>
-                <p class="text-sm text-white/70" style="line-height: 1.7;">Based right here in Bairnsdale, we service the local community and surrounding areas. A trusted local name you can count on.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      </div>
+      <div class="xwhy-photos">
+        <figure class="xwhy-photo xwhy-photo-a">
+          <img src="Assets/optimized/about/covered-deck-corner-800.webp" srcset="Assets/optimized/about/covered-deck-corner-400.webp 400w, Assets/optimized/about/covered-deck-corner-600.webp 600w, Assets/optimized/about/covered-deck-corner-800.webp 800w" sizes="(min-width: 1200px) 16.5rem, (min-width: 608px) 17.5rem, 46vw" alt="Covered composite deck with steel posts built by NPD Building Solutions" width="800" height="1000" loading="lazy" decoding="async">
+          <figcaption>Covered composite deck</figcaption>
+        </figure>
+        <figure class="xwhy-photo xwhy-photo-b">
+          <img src="Assets/optimized/about/decking-detail-800.webp" srcset="Assets/optimized/about/decking-detail-400.webp 400w, Assets/optimized/about/decking-detail-600.webp 600w, Assets/optimized/about/decking-detail-800.webp 800w" sizes="(min-width: 1200px) 16.5rem, (min-width: 608px) 17.5rem, 46vw" alt="Close up of composite decking boards and edge trim by NPD Building Solutions" width="800" height="1000" loading="lazy" decoding="async">
+          <figcaption>Composite decking, close up</figcaption>
+        </figure>
       </div>
     </div>
   </section>
