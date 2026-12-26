@@ -137,7 +137,8 @@
       --x-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Top bar */
+    /* Top bar: menu and links left, logo centred, email + call right.
+       Clear over the hero, solid once the page scrolls, hides on the way down. */
     .xbar {
       position: fixed; inset: 0 0 auto 0; z-index: 50;
       height: var(--x-bar);
@@ -151,19 +152,31 @@
       opacity: 0; transition: opacity 0.3s ease;
       pointer-events: none;
     }
-    .xbar.is-solid::before, .xbar.is-open::before { opacity: 1; }
+    .xbar.is-solid::before { opacity: 1; }
     .xbar.is-hidden { transform: translateY(-100%); }
     .xbar-inner {
       position: relative; height: 100%;
       display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
       padding: 0 var(--x-gutter);
     }
-    .xbar-links { display: none; align-items: center; gap: 0.25rem; }
+    .xbar-start { grid-column: 1; grid-row: 1; justify-self: start; display: flex; align-items: center; gap: 0.75rem; margin-left: -0.55rem; }
+    .xbar-menu {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      height: 2.5rem; padding: 0 0.55rem;
+      background: none; border: 0; border-radius: 999px; color: #fff; cursor: pointer; font-family: inherit;
+      transition: opacity 0.2s ease, transform 0.2s var(--x-ease);
+    }
+    .xbar-menu svg { width: 1.4rem; height: 1.4rem; flex: none; }
+    .xbar-menu:hover { opacity: 0.72; }
+    .xbar-menu:active { transform: scale(0.95); }
+    .xbar-menu-word { display: none; }
+    .xbar-links { display: none; align-items: center; }
+    .xbar-link, .xbar-menu-word {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1;
+    }
     .xbar-link {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      padding: 0.5rem 0.75rem; border-radius: 999px;
-      font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.005em; line-height: 1;
-      color: #fff; text-decoration: none; background: none; border: 0; cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; height: 2.5rem; padding: 0 0.7rem; border-radius: 999px;
+      color: #fff; text-decoration: none;
       transition: opacity 0.2s ease;
     }
     .xbar-link:hover { opacity: 0.72; }
@@ -171,34 +184,6 @@
     .xbar-link:focus-visible, .xbar-icon:focus-visible, .xbar-call:focus-visible, .xbar-menu:focus-visible, .xbar-logo:focus-visible {
       outline: 2px solid var(--x-accent); outline-offset: 2px;
     }
-    .xbar-link svg { width: 0.75rem; height: 0.75rem; transition: transform 0.25s var(--x-ease); }
-
-    /* Services dropdown (hover or keyboard focus) */
-    .xbar-drop { position: relative; }
-    .xbar-panel {
-      position: absolute; left: 0; top: 100%; padding-top: 0.6rem;
-      opacity: 0; visibility: hidden; transform: translateY(-4px);
-      transition: opacity 0.2s ease, transform 0.25s var(--x-ease), visibility 0s linear 0.25s;
-    }
-    .xbar-drop:hover .xbar-panel, .xbar-drop:focus-within .xbar-panel {
-      opacity: 1; visibility: visible; transform: none;
-      transition: opacity 0.2s ease, transform 0.25s var(--x-ease), visibility 0s;
-    }
-    .xbar-drop:hover .xbar-link svg, .xbar-drop:focus-within .xbar-link svg { transform: rotate(180deg); }
-    .xbar-panel-inner {
-      width: 19rem; padding: 0.4rem;
-      background: rgba(10, 9, 5, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem;
-      box-shadow: 0 2px 6px rgba(10, 9, 5, 0.2), 0 18px 40px rgba(10, 9, 5, 0.35);
-    }
-    .xbar-panel a {
-      display: block; padding: 0.6rem 0.75rem; border-radius: 0.6rem;
-      font-size: 0.875rem; font-weight: 450; color: rgba(255, 255, 255, 0.86); text-decoration: none;
-    }
-    .xbar-panel a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-    .xbar-panel a:active { background: rgba(255, 255, 255, 0.12); }
-    .xbar-panel a:focus-visible { outline: 2px solid var(--x-accent); outline-offset: -2px; }
-    .xbar-panel .xbar-all { margin-top: 0.3rem; border-top: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0 0 0.6rem 0.6rem; color: #fff; font-weight: 500; }
 
     .xbar-logo { grid-column: 2; display: block; line-height: 0; border-radius: 4px; }
     .xbar-logo img { height: 2.25rem; width: auto; }
@@ -221,48 +206,117 @@
     .xbar-call:active { transform: scale(0.97); }
     .xbar-call .xbar-num { display: none; }
 
-    .xbar-menu {
-      grid-column: 1; grid-row: 1; justify-self: start;
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 2.5rem; height: 2.5rem; margin-left: -0.5rem;
-      background: none; border: 0; border-radius: 999px; color: #fff; cursor: pointer;
-    }
-    .xbar-menu:active { transform: scale(0.94); }
-    .xbar-menu svg { width: 1.4rem; height: 1.4rem; }
-    .xbar-menu .xbar-x { display: none; }
-    .xbar.is-open .xbar-menu .xbar-burger { display: none; }
-    .xbar.is-open .xbar-menu .xbar-x { display: block; }
-
-    /* Phone menu */
-    .xbar-drawer {
-      position: fixed; inset: var(--x-bar) 0 0 0; z-index: 49;
-      overflow-y: auto; padding: 1.5rem var(--x-gutter) 2rem;
-      background: var(--x-ink); color: #fff;
-      font-family: 'NPD Inter', 'Inter', system-ui, sans-serif;
-      opacity: 0; visibility: hidden; transform: translateY(-0.5rem);
-      transition: opacity 0.25s ease, transform 0.3s var(--x-ease), visibility 0s linear 0.3s;
-    }
-    .xbar-drawer.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.3s var(--x-ease), visibility 0s; }
-    .xbar-drawer-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); margin: 0 0 0.5rem; }
-    .xbar-drawer-services a { display: block; padding: 0.55rem 0; font-size: 1.0625rem; color: rgba(255, 255, 255, 0.86); text-decoration: none; }
-    .xbar-drawer-main { margin-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.14); }
-    .xbar-drawer-main a { display: block; padding: 0.95rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
-    .xbar-drawer a:hover, .xbar-drawer a:active { opacity: 0.72; }
-    .xbar-drawer a:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
-    .xbar-drawer-call {
-      display: flex !important; align-items: center; justify-content: center; margin-top: 1.5rem;
-      height: 3.25rem; border-radius: 999px; background: #fff; color: #111 !important;
-      font-size: 1.0625rem !important; font-weight: 500;
-    }
-    body.xbar-lock { overflow: hidden; }
-
     @media (min-width: 900px) {
-      .xbar-links { display: flex; }
-      .xbar-menu { display: none; }
+      .xbar-menu-word { display: inline; }
       .xbar-icon { display: inline-flex; }
       .xbar-call .xbar-num { display: inline; }
       .xbar-call .xbar-short { display: none; }
-      .xbar-drawer { display: none; }
+    }
+    @media (min-width: 1180px) {
+      .xbar-links { display: flex; }
+    }
+
+    /* Menu (Arc mega menu): a white panel slides in from the left over a dimmed page.
+       Small grey label, the seven services set very large, then two small link columns. */
+    .xmenu {
+      --x-mpad: clamp(1.25rem, 5.56vw, 5rem);
+      position: fixed; inset: 0; z-index: 60;
+      font-family: 'NPD Inter', 'Inter', system-ui, sans-serif;
+      visibility: hidden; transition: visibility 0s linear 0.5s;
+    }
+    .xmenu.is-open { visibility: visible; transition: visibility 0s; }
+    .xmenu-scrim {
+      position: absolute; inset: 0; background: rgba(10, 9, 5, 0.62);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .xmenu.is-open .xmenu-scrim { opacity: 1; }
+    .xmenu-panel {
+      position: absolute; inset: 0 auto 0 0; width: 100%;
+      display: flex; flex-direction: column;
+      overflow-y: auto; overscroll-behavior: contain;
+      padding: 0 var(--x-mpad);
+      background: #fff; color: #121514;
+      container-type: inline-size;
+      transform: translateX(-100%);
+      transition: transform 0.5s var(--x-ease);
+    }
+    .xmenu.is-open .xmenu-panel { transform: none; }
+    .xmenu-top { flex: none; height: var(--x-bar); display: flex; align-items: center; }
+    .xmenu-close {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.5rem; height: 2.5rem; margin-left: -0.6rem;
+      background: none; border: 0; border-radius: 999px; color: inherit; cursor: pointer;
+      transition: transform 0.2s var(--x-ease);
+    }
+    .xmenu-close svg { width: 1.375rem; height: 1.375rem; }
+    .xmenu-close:hover { background: #f2efea; }
+    .xmenu-close:active { transform: scale(0.94); }
+    .xmenu-body { padding: clamp(1rem, 5vh, 4.25rem) 0 2rem; }
+    .xmenu-label {
+      margin: 0 0 0.5rem;
+      font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.005em; line-height: 1.3; color: #7a7168;
+    }
+    .xmenu-big { list-style: none; margin: 0; padding: 0; }
+    .xmenu-big a {
+      display: inline-block; padding: 0.02em 0;
+      font-size: 2.5rem;
+      font-size: max(2rem, min(3.5rem, calc(100cqi / 8.4), 5.9vh));
+      font-weight: 500; letter-spacing: -0.04em; line-height: 1.04;
+      color: inherit; text-decoration: none;
+      transition: opacity 0.25s ease;
+    }
+    .xmenu-big:has(a:hover) a:not(:hover) { opacity: 0.32; }
+    .xmenu-big a:active { opacity: 0.6; }
+    .xmenu-more {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem;
+      max-width: 28.5rem; margin-top: clamp(2rem, 7vh, 5rem);
+    }
+    .xmenu-more ul { list-style: none; margin: 0; padding: 0; }
+    .xmenu-more a {
+      display: inline-block; padding: 0.2rem 0;
+      font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.35;
+      color: inherit; text-decoration: underline; text-decoration-color: transparent;
+      text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+    }
+    .xmenu-more a:hover { text-decoration-color: currentColor; }
+    .xmenu-more a:active { opacity: 0.6; }
+    .xmenu-big a:focus-visible, .xmenu-more a:focus-visible, .xmenu-close:focus-visible, .xmenu-call:focus-visible {
+      outline: 2px solid var(--x-accent); outline-offset: 2px; border-radius: 4px;
+    }
+    .xmenu-close:focus-visible, .xmenu-call:focus-visible { border-radius: 999px; }
+    /* Phones: the call button sits at the foot, and stays in view if the panel scrolls */
+    .xmenu-foot {
+      position: sticky; bottom: 0; flex: none; margin-top: auto;
+      padding: 1rem 0 1.25rem;
+      background: linear-gradient(rgba(255, 255, 255, 0), #fff 1rem);
+    }
+    .xmenu-call {
+      display: flex; align-items: center; justify-content: center;
+      height: 3.25rem; border-radius: 999px;
+      background: #121514; color: #fff; text-decoration: none;
+      font-size: 1rem; font-weight: 500; letter-spacing: -0.01em;
+      transition: transform 0.2s var(--x-ease);
+    }
+    .xmenu-call:hover { background: var(--x-umber); }
+    .xmenu-call:active { transform: scale(0.97); }
+    .xmenu-sr {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* Staggered entrance: label, then each service, then the small columns */
+    .xmenu-in { opacity: 0; transform: translateY(0.75rem); transition: opacity 0.15s ease, transform 0s linear 0.15s; }
+    .xmenu.is-open .xmenu-in {
+      opacity: 1; transform: none;
+      transition: opacity 0.5s ease, transform 0.6s var(--x-ease);
+      transition-delay: calc(var(--i, 0) * 40ms + 140ms);
+    }
+    body.xbar-lock { overflow: hidden; }
+
+    @media (min-width: 640px) {
+      .xmenu-panel { width: clamp(30rem, 44vw, 42rem); }
+      .xmenu-foot { display: none; }
+      .xmenu-body { padding-bottom: 1.5rem; }
     }
 
     /* Hero */
@@ -935,7 +989,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .xbar, .xbar::before, .xbar-panel, .xbar-drawer, .xbar-call, .xhero-btn, .xbar-link svg { transition: none; }
+      html { scroll-behavior: auto; }
+      .xbar, .xbar::before, .xbar-menu, .xbar-call, .xhero-btn { transition: none; }
+      .xmenu, .xmenu-scrim, .xmenu-panel, .xmenu-in, .xmenu.is-open .xmenu-in, .xmenu-big a, .xmenu-close, .xmenu-call { transition: none; }
       .xsvc-all, .xsvc-icon::before, .xsvc-icon::after { transition: none; }
       .xsvc-panel.is-anim .xsvc-panel-in { animation: none; }
       .xwhy-btn { transition: none; }
@@ -965,38 +1021,22 @@
 
   <a href="#main" class="skip-to-content">Skip to content</a>
 
-  <!-- Top bar: links left, logo centred, email + call right.
+  <!-- Top bar: menu and links left, logo centred, email + call right.
        Clear over the hero, solid once the page scrolls, hides on the way down. -->
   <nav id="main-nav" class="xbar" aria-label="Main navigation">
     <div class="xbar-inner">
-      <div class="xbar-links">
-        <div class="xbar-drop">
-          <a href="/services" class="xbar-link" aria-haspopup="true">
-            Services
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-          </a>
-          <div class="xbar-panel">
-            <div class="xbar-panel-inner">
-              <a href="/general-carpentry">General Carpentry</a>
-              <a href="/bathroom-renovations">Bathroom Renovations</a>
-              <a href="/windows-doors">Windows &amp; Door Replacements</a>
-              <a href="/decks-pergolas">Decks &amp; Pergolas</a>
-              <a href="/tiling">High-Quality Tiling</a>
-              <a href="/fencing-gates">Fencing, Gates &amp; Pool Fencing</a>
-              <a href="/custom-work">Custom Work</a>
-              <a href="/services" class="xbar-all">View All Services</a>
-            </div>
-          </div>
+      <div class="xbar-start">
+        <button type="button" id="xbar-menu-btn" class="xbar-menu" aria-label="Open menu" aria-expanded="false" aria-controls="xmenu-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>
+          <span class="xbar-menu-word" aria-hidden="true">Menu</span>
+        </button>
+        <div class="xbar-links">
+          <a href="/services" class="xbar-link">Services</a>
+          <a href="/our-work" class="xbar-link">Our Work</a>
+          <a href="/about" class="xbar-link">About</a>
+          <a href="/contact" class="xbar-link">Contact</a>
         </div>
-        <a href="/our-work" class="xbar-link">Our Work</a>
-        <a href="/about" class="xbar-link">About</a>
-        <a href="/contact" class="xbar-link">Contact</a>
       </div>
-
-      <button type="button" id="mobile-menu-btn" class="xbar-menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <svg class="xbar-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>
-        <svg class="xbar-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
 
       <a href="/" class="xbar-logo" aria-label="NPD Building Solutions home">
         <img src="Assets/optimized/Logo-clear-200.webp" srcset="Assets/optimized/Logo-clear-200.webp 200w, Assets/optimized/Logo-clear-400.webp 400w" sizes="96px" alt="NPD Building Solutions" width="200" height="88" decoding="async">
@@ -1011,58 +1051,115 @@
     </div>
   </nav>
 
-  <!-- Phone menu -->
-  <div id="mobile-menu" class="xbar-drawer" aria-label="Menu">
-    <p class="xbar-drawer-label">Services</p>
-    <div class="xbar-drawer-services">
-      <a href="/general-carpentry">General Carpentry</a>
-      <a href="/bathroom-renovations">Bathroom Renovations</a>
-      <a href="/windows-doors">Windows &amp; Door Replacements</a>
-      <a href="/decks-pergolas">Decks &amp; Pergolas</a>
-      <a href="/tiling">High-Quality Tiling</a>
-      <a href="/fencing-gates">Fencing, Gates &amp; Pool Fencing</a>
-      <a href="/custom-work">Custom Work</a>
+  <!-- Menu (Arc mega menu): white panel from the left, page dimmed behind -->
+  <div id="xmenu" class="xmenu">
+    <div class="xmenu-scrim" aria-hidden="true"></div>
+    <div id="xmenu-panel" class="xmenu-panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="xmenu-top">
+        <button type="button" class="xmenu-close" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="xmenu-body">
+        <p class="xmenu-label xmenu-in" id="xmenu-services" style="--i:0">Services</p>
+        <ul class="xmenu-big" role="list" aria-labelledby="xmenu-services">
+          <li class="xmenu-in" style="--i:1"><a href="/general-carpentry">Carpentry</a></li>
+          <li class="xmenu-in" style="--i:2"><a href="/bathroom-renovations">Bathrooms</a></li>
+          <li class="xmenu-in" style="--i:3"><a href="/windows-doors">Windows &amp; Doors</a></li>
+          <li class="xmenu-in" style="--i:4"><a href="/decks-pergolas">Decks &amp; Pergolas</a></li>
+          <li class="xmenu-in" style="--i:5"><a href="/tiling">Tiling</a></li>
+          <li class="xmenu-in" style="--i:6"><a href="/fencing-gates">Fencing &amp; Gates</a></li>
+          <li class="xmenu-in" style="--i:7"><a href="/custom-work">Custom Work</a></li>
+        </ul>
+        <div class="xmenu-more xmenu-in" style="--i:9">
+          <div>
+            <p class="xmenu-label" id="xmenu-discover">Discover</p>
+            <ul role="list" aria-labelledby="xmenu-discover">
+              <li><a href="/services">All Services</a></li>
+              <li><a href="/our-work">Our Work</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/contact">Contact</a></li>
+              <li><a href="/#areas">Service Areas</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="xmenu-label" id="xmenu-talk">Get in touch</p>
+            <ul role="list" aria-labelledby="xmenu-talk">
+              <li><a href="tel:0427278285">0427 278 285</a></li>
+              <li><a href="#" onclick="window.location='mailto:'+atob('bnBkYnVpbGRpbmdzb2x1dGlvbnNAb3V0bG9vay5jb20=');return false;">Email us</a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61588392252999" target="_blank" rel="noopener noreferrer">Facebook<span class="xmenu-sr"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="xmenu-foot xmenu-in" style="--i:10"><a href="tel:0427278285" class="xmenu-call">Call 0427 278 285</a></div>
     </div>
-    <div class="xbar-drawer-main">
-      <a href="/services">All Services</a>
-      <a href="/our-work">Our Work</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </div>
-    <a href="tel:0427278285" class="xbar-drawer-call">Call 0427 278 285</a>
   </div>
 
   <script>
     (function() {
       var nav = document.getElementById('main-nav');
-      var btn = document.getElementById('mobile-menu-btn');
-      var drawer = document.getElementById('mobile-menu');
+      var btn = document.getElementById('xbar-menu-btn');
+      var menu = document.getElementById('xmenu');
       if (!nav) return;
 
-      function setOpen(open) {
-        nav.classList.toggle('is-open', open);
-        drawer.classList.toggle('is-open', open);
-        document.body.classList.toggle('xbar-lock', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        if (open) nav.classList.remove('is-hidden');
-      }
-      if (btn && drawer) {
-        btn.addEventListener('click', function() { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
-        drawer.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { setOpen(false); }); });
-        document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
-        window.matchMedia('(min-width: 900px)').addEventListener('change', function(m) { if (m.matches) setOpen(false); });
+      if (btn && menu) {
+        var panel = document.getElementById('xmenu-panel');
+        var closeBtn = menu.querySelector('.xmenu-close');
+        var isOpen = false;
+
+        function setOpen(open, refocus) {
+          if (open === isOpen) return;
+          isOpen = open;
+          if (open) {
+            // Keep the page from shifting where the scrollbar takes up room
+            var sbw = window.innerWidth - document.documentElement.clientWidth;
+            document.body.style.paddingRight = sbw ? sbw + 'px' : '';
+            nav.style.paddingRight = sbw ? sbw + 'px' : '';
+          } else {
+            document.body.style.paddingRight = '';
+            nav.style.paddingRight = '';
+          }
+          menu.classList.toggle('is-open', open);
+          document.body.classList.toggle('xbar-lock', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open) {
+            panel.scrollTop = 0;
+            setTimeout(function() { closeBtn.focus({ preventScroll: true }); }, 60);
+          } else if (refocus) {
+            btn.focus({ preventScroll: true });
+          }
+        }
+
+        btn.addEventListener('click', function() { setOpen(true); });
+        closeBtn.addEventListener('click', function() { setOpen(false, true); });
+        menu.querySelector('.xmenu-scrim').addEventListener('click', function() { setOpen(false, true); });
+        panel.querySelectorAll('a').forEach(function(a) {
+          a.addEventListener('click', function() { if (a.target !== '_blank') setOpen(false); });
+        });
+        document.addEventListener('keydown', function(e) {
+          if (!isOpen) return;
+          if (e.key === 'Escape') { e.preventDefault(); setOpen(false, true); return; }
+          if (e.key !== 'Tab') return;
+          // Keep keyboard focus inside the panel while it is open
+          var items = Array.prototype.filter.call(panel.querySelectorAll('a[href], button'), function(el) { return el.offsetParent !== null; });
+          var first = items[0], last = items[items.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+        });
       }
 
       var last = window.scrollY;
       function onScroll() {
         var y = window.scrollY;
         nav.classList.toggle('is-solid', y > 40);
-        if (!nav.classList.contains('is-open')) nav.classList.toggle('is-hidden', y > last && y > 80);
+        nav.classList.toggle('is-hidden', y > last && y > 80);
         last = y;
       }
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
+      // A keyboard user tabbing into the bar should always see it
+      nav.addEventListener('focusin', function() { nav.classList.remove('is-hidden'); });
     })();
   </script>
 
