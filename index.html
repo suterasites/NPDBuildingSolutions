@@ -624,6 +624,49 @@
       .xgal-tag { padding: 0.45rem 0.9rem; font-size: 1.0625rem; }
     }
 
+    /* Reviews: one real Google review in a dark card over a wide photo (Podium customer quote) */
+    .xrev {
+      --x-mute: #6e645a;
+      background: #fbf8f3; color: var(--x-ink);
+      padding: clamp(4.5rem, 9.7vw, 8.75rem) var(--x-gutter);
+      font-family: 'NPD Inter', 'Inter', system-ui, sans-serif;
+    }
+    .xrev-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .xrev-wrap { max-width: 78.25rem; margin: 0 auto; }
+    .xrev-photo { margin: 0; }
+    .xrev-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1224 / 718; object-fit: cover; background: #ebe7e0; }
+    .xrev-photo figcaption {
+      margin-top: 0.75rem; font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.01em; text-transform: uppercase;
+      color: var(--x-mute);
+    }
+    .xrev-card { display: flex; flex-direction: column; margin: 1.5rem 0 0; padding: 2rem 1.5rem 1.75rem; background: #252220; color: #fff; }
+    .xrev-card blockquote { margin: 0; }
+    .xrev-quote {
+      margin: 0; font-size: clamp(1.1875rem, 0.55vw + 1.05rem, 1.5rem); font-weight: 400; line-height: 1.3; letter-spacing: -0.015em;
+      text-wrap: pretty;
+    }
+    .xrev-q { margin-left: -0.42em; }
+    .xrev-by { margin-top: 2.5rem; font-size: 0.9375rem; line-height: 1.45; letter-spacing: -0.005em; }
+    .xrev-by p { margin: 0; }
+    .xrev-role { color: #a39a90; }
+    .xrev-role a { color: inherit; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    .xrev-role a:hover { color: #fff; }
+    .xrev-role a:active { opacity: 0.7; }
+    .xrev-role a:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; border-radius: 2px; }
+    @media (min-width: 480px) {
+      .xrev-photo figcaption { font-size: 0.75rem; }
+      .xrev-card { padding: 2.25rem 2rem 2rem; }
+    }
+    @media (min-width: 56.25rem) {
+      .xrev-photo { position: relative; width: 97.76%; }
+      .xrev-photo figcaption { position: absolute; top: 100%; left: 0; max-width: 50%; }
+      .xrev-card {
+        position: relative; width: max(44.73%, 26rem); margin: -26.03% 0 0 auto;
+        aspect-ratio: 560 / 550; padding: 2.5rem;
+      }
+      .xrev-card blockquote { margin: auto 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .xbar, .xbar::before, .xbar-panel, .xbar-drawer, .xbar-call, .xhero-btn, .xbar-link svg { transition: none; }
       .xsvc-all, .xsvc-icon::before, .xsvc-icon::after { transition: none; }
@@ -1028,198 +1071,22 @@
   </section>
 
   <!-- Testimonials -->
-  <style>
-    .testimonial-card { width: calc(100% - 0px); }
-    @media (min-width: 768px) { .testimonial-card { width: calc(33.333% - 16px); } }
-  </style>
-  <section class="py-20 sm:py-28 relative" style="background-color: #111111;" aria-label="Customer testimonials">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <!-- Header row -->
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-8">
-        <div class="max-w-xl">
-          <p class="text-brand font-semibold text-sm tracking-wide uppercase mb-4">Testimonials</p>
-          <h2 class="text-3xl sm:text-4xl font-body font-normal text-white" style="letter-spacing: -0.01em; line-height: 1.25; text-transform: none;">Service with a smile, quality you can see</h2>
-        </div>
-        <div class="flex gap-3 shrink-0">
-          <button id="testimonial-prev" aria-label="Previous testimonials" class="w-12 h-12 border border-white/30 flex items-center justify-center text-white hover:border-brand hover:text-brand" style="transition: border-color 0.2s ease, color 0.2s ease;">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m7-7l-7 7 7 7"/></svg>
-          </button>
-          <button id="testimonial-next" aria-label="Next testimonials" class="w-12 h-12 border border-white/30 flex items-center justify-center text-white hover:border-brand hover:text-brand" style="transition: border-color 0.2s ease, color 0.2s ease;">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Testimonial Carousel -->
-      <div class="overflow-hidden" id="testimonial-carousel">
-        <div class="flex gap-6" id="testimonial-track" style="transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);">
-
-          <!-- Card 1 -->
-          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0 testimonial-card" style="background-color: #E8710A; min-height: 320px;">
-            <div>
-              <div class="flex items-center gap-3 mb-6">
-                <div>
-                  <cite class="not-italic font-semibold text-sm text-white block">Sarah M.</cite>
-                  <p class="text-xs text-white/70">Homeowner</p>
-                </div>
-              </div>
-              <div class="flex gap-1 mb-5">
-                <svg class="w-4 h-4 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-              </div>
-              <p class="text-white text-sm" style="line-height: 1.7;">Had NPD do our full bathroom renovation and we couldn't be happier. The tiling is flawless, the finish is incredible, and they were a pleasure to deal with from start to finish. Highly recommend.</p>
-            </div>
-            <footer class="mt-8 pt-6 border-t border-white/20">
-              <p class="text-white/80 text-xs">NPD Building Solutions &nbsp;&bull;&nbsp; Bairnsdale</p>
-            </footer>
-          </blockquote>
-
-          <!-- Card 2 -->
-          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0 testimonial-card" style="background-color: #1a1a1a; min-height: 320px;">
-            <div>
-              <div class="flex items-center gap-3 mb-6">
-                <div>
-                  <cite class="not-italic font-semibold text-sm text-white block">Greg T.</cite>
-                  <p class="text-xs text-white/50">Builder</p>
-                </div>
-              </div>
-              <div class="flex gap-1 mb-5">
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-              </div>
-              <p class="text-white/80 text-sm" style="line-height: 1.7;">We've worked alongside NPD on multiple bathroom renovations and their carpentry is always spot on. Reliable, clean work, and they communicate well on site. Good blokes to work with and always deliver a quality result.</p>
-            </div>
-            <footer class="mt-8 pt-6 border-t border-white/10">
-              <p class="text-white/40 text-xs">NPD Building Solutions &nbsp;&bull;&nbsp; East Gippsland</p>
-            </footer>
-          </blockquote>
-
-          <!-- Card 3 -->
-          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0 testimonial-card" style="background-color: #1a1a1a; min-height: 320px;">
-            <div>
-              <div class="flex items-center gap-3 mb-6">
-                <div>
-                  <cite class="not-italic font-semibold text-sm text-white block">Jenny K.</cite>
-                  <p class="text-xs text-white/50">Homeowner</p>
-                </div>
-              </div>
-              <div class="flex gap-1 mb-5">
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-              </div>
-              <p class="text-white/80 text-sm" style="line-height: 1.7;">NPD built our new deck and pergola and it looks absolutely amazing. They took the time to understand exactly what we wanted, and the quality of the timber work is outstanding. Already planning the next project with them.</p>
-            </div>
-            <footer class="mt-8 pt-6 border-t border-white/10">
-              <p class="text-white/40 text-xs">NPD Building Solutions &nbsp;&bull;&nbsp; Bairnsdale</p>
-            </footer>
-          </blockquote>
-
-          <!-- Card 4 -->
-          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0 testimonial-card" style="background-color: #1a1a1a; min-height: 320px;">
-            <div>
-              <div class="flex items-center gap-3 mb-6">
-                <div>
-                  <cite class="not-italic font-semibold text-sm text-white block">Paul D.</cite>
-                  <p class="text-xs text-white/50">Property Owner</p>
-                </div>
-              </div>
-              <div class="flex gap-1 mb-5">
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-              </div>
-              <p class="text-white/80 text-sm" style="line-height: 1.7;">Had new fencing and a gate put in around the whole property. The workmanship is top notch and the price was very fair. They turned up when they said they would and got it done quickly. Great to deal with.</p>
-            </div>
-            <footer class="mt-8 pt-6 border-t border-white/10">
-              <p class="text-white/40 text-xs">NPD Building Solutions &nbsp;&bull;&nbsp; Bairnsdale</p>
-            </footer>
-          </blockquote>
-
-          <!-- Card 5 -->
-          <blockquote class="p-8 flex flex-col justify-between flex-shrink-0 testimonial-card" style="background-color: #1a1a1a; min-height: 320px;">
-            <div>
-              <div class="flex items-center gap-3 mb-6">
-                <div>
-                  <cite class="not-italic font-semibold text-sm text-white block">Michelle R.</cite>
-                  <p class="text-xs text-white/50">Homeowner</p>
-                </div>
-              </div>
-              <div class="flex gap-1 mb-5">
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-              </div>
-              <p class="text-white/80 text-sm" style="line-height: 1.7;">We used NPD for tiling in our kitchen and laundry. The attention to detail was impressive, everything lined up perfectly and the grout work was spotless. They also replaced some rotten timber in the laundry wall before tiling. Real all-rounders.</p>
-            </div>
-            <footer class="mt-8 pt-6 border-t border-white/10">
-              <p class="text-white/40 text-xs">NPD Building Solutions &nbsp;&bull;&nbsp; Bairnsdale</p>
-            </footer>
-          </blockquote>
-
-        </div>
-      </div>
-
-      <!-- Carousel JS -->
-      <script>
-        (function() {
-          var track = document.getElementById('testimonial-track');
-          var prev = document.getElementById('testimonial-prev');
-          var next = document.getElementById('testimonial-next');
-          var cards = track.children;
-          var currentIndex = 0;
-          var gap = 24;
-
-          function getVisibleCards() {
-            return window.innerWidth >= 768 ? 3 : 1;
-          }
-
-          function getMaxIndex() {
-            return cards.length - getVisibleCards();
-          }
-
-          function getCardWidth() {
-            return cards[0].offsetWidth + gap;
-          }
-
-          function updatePosition() {
-            track.style.transform = 'translateX(-' + (currentIndex * getCardWidth()) + 'px)';
-          }
-
-          next.addEventListener('click', function() {
-            if (currentIndex < getMaxIndex()) {
-              currentIndex++;
-              updatePosition();
-            }
-          });
-
-          prev.addEventListener('click', function() {
-            if (currentIndex > 0) {
-              currentIndex--;
-              updatePosition();
-            }
-          });
-
-          window.addEventListener('resize', function() {
-            if (currentIndex > getMaxIndex()) {
-              currentIndex = getMaxIndex();
-            }
-            updatePosition();
-          });
-        })();
-      </script>
+  <section id="reviews" class="xrev" aria-labelledby="reviews-title">
+    <h2 id="reviews-title" class="xrev-sr">Customer reviews</h2>
+    <div class="xrev-wrap">
+      <figure class="xrev-photo">
+        <img src="Assets/optimized/reviews/deck-french-doors-wide-1200.webp" srcset="Assets/optimized/reviews/deck-french-doors-wide-800.webp 800w, Assets/optimized/reviews/deck-french-doors-wide-1200.webp 1200w, Assets/optimized/reviews/deck-french-doors-wide-1600.webp 1600w" sizes="(min-width: 1340px) 1224px, (min-width: 900px) 92vw, 100vw" alt="Composite deck with French doors built by NPD Building Solutions" width="1600" height="939" loading="lazy" decoding="async">
+        <figcaption>Composite deck with French doors</figcaption>
+      </figure>
+      <figure class="xrev-card">
+        <blockquote cite="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21WMlNXWk9SVmw2ZUZVeU1raFVXRTE1Y2pacFpFRRAB!2m1!1s0x0:0x7b7905dd63bd135!3m1!1s2@1:CAIQACodChtycF9oOmV2SWZORVl6eFUyMkhUWE15cjZpZEE%7C%7C">
+          <p class="xrev-quote"><span class="xrev-q">&ldquo;</span>I have had bathroom renovations before but none as stress free as the one done by NPD Building Solutions. &hellip; Nathan was very professional and organised the required trades so they were completed in a timely manner. &hellip; The end result more than met my expectations and tenants love their new bathroom and laundry.&rdquo;</p>
+        </blockquote>
+        <figcaption class="xrev-by">
+          <p>Claudine Williams</p>
+          <p class="xrev-role">Bathroom and laundry renovation, <a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21WMlNXWk9SVmw2ZUZVeU1raFVXRTE1Y2pacFpFRRAB!2m1!1s0x0:0x7b7905dd63bd135!3m1!1s2@1:CAIQACodChtycF9oOmV2SWZORVl6eFUyMkhUWE15cjZpZEE%7C%7C" target="_blank" rel="noopener">Google review<span class="xrev-sr"> (opens in a new tab)</span></a></p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
