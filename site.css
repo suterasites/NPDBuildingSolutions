@@ -1106,6 +1106,33 @@ a.xcon-row:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2
 .x404 .xwrap { width: 100%; }
 .x404 .xbody { max-width: 32rem; margin-top: 1.25rem; }
 
+/* Thank-you page (after the bathroom quote form): confirmation, the next three steps, a photo */
+.xty { padding-top: calc(var(--x-bar) + clamp(2.5rem, 5vw, 4.5rem)); }
+.xty-grid { display: grid; gap: 3rem; align-items: center; }
+.xty-check {
+  display: flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem; margin: 0 0 1.75rem; border-radius: 999px;
+  background: var(--x-ink); color: #fff;
+}
+.xty-check svg { width: 1.25rem; height: 1.25rem; }
+.xty h1 { margin: 0; font-family: inherit; font-weight: 500; text-transform: none; font-size: clamp(2rem, 2.4vw + 0.9rem, 3.25rem); line-height: 1.06; letter-spacing: -0.035em; color: var(--x-ink); text-wrap: balance; }
+.xty .xbody { max-width: 32rem; margin-top: 1.25rem; }
+.xty-next { max-width: 34rem; margin-top: 2.5rem; }
+.xty-label { margin: 0 0 0.75rem; font-size: 0.9375rem; line-height: 1.3; letter-spacing: -0.01em; color: var(--x-mute); }
+.xsteps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--x-line); }
+.xsteps li { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--x-line); font-size: 1rem; line-height: 1.55; color: #3a342e; text-wrap: pretty; }
+.xsteps-num { flex: none; width: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--x-ink); }
+.xty-sooner { margin: 2.25rem 0 0; font-size: 0.9375rem; line-height: 1.3; letter-spacing: -0.01em; color: var(--x-mute); }
+.xty .xbtns { margin-top: 0.875rem; }
+.xty-fig img { aspect-ratio: 4 / 5; }
+@media (min-width: 900px) {
+  .xty-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 0 clamp(3rem, 6vw, 6rem); }
+  .xty-fig { justify-self: end; width: 100%; max-width: 32rem; }
+}
+@media (min-width: 1024px) {
+  .xsteps li { padding: 1.15rem 0; font-size: 1.0625rem; }
+}
+
 /* A page with no photo hero (the 404) keeps the bar solid from the start */
 .x-solidbar .xbar::before { opacity: 1; }
 
